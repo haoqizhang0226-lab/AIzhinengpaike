@@ -40,6 +40,23 @@
   ];
   const combinedDemo = {...mockOrders[0],id:'educator-combined-demo',course:assignment.combinedName(combinedSubmission),
     status:'待分配',handler:'--',hours:undefined,submission:combinedSubmission,strategyAnalysis:{status:'SUCCESS'}};
+  const pendingAnalysisCourses = [
+    {name:'数学',system:'英联邦学科',item:'ALEVEL',board:'CAIE',grade:'AS',mode:'线下',campus:'鸿寿校区',hours:12},
+    {name:'物理',system:'英联邦学科',item:'ALEVEL',board:'CAIE',grade:'AS',mode:'线上',hours:8}
+  ];
+  const pendingAnalysisDemo = {
+    id:'educator-pending-analysis-demo',course:'未分析示例-英联邦学科-ALEVEL-数学&物理-1V1',
+    created:'2026-11-30 10:00:00',type:'1V1排课单',attribute:'新增排课单',
+    status:'处理中',handler:'李春玲',applicant:'李春玲',start:'2026-12-07',finished:'--',
+    strategyAnalysis:{status:'NOT_STARTED'},supplements:[],
+    submission:{
+      student:'未分析示例',studentInfo:{name:'未分析示例',number:'DEMO20261130',grade:'11'},
+      start:'2026-12-07',end:'2027-01-31',endMode:'SPECIFIED_DATE',type:'此科目新排',
+      requirement:'数学每周1节，优先周二18:30—20:30。物理每周1节，优先周四18:30—20:30。',
+      courses:pendingAnalysisCourses,
+      packages:[{name:'英联邦学科-ALEVEL-1V1',system:'英联邦学科',item:'ALEVEL',courses:pendingAnalysisCourses}]
+    }
+  };
   const readSaved = () => {
     try { const value=JSON.parse(localStorage.getItem(storageKey)||'[]'); return Array.isArray(value)?value.filter(order=>order?.submission&&Array.isArray(order.submission.courses)):[]; }
     catch { return []; }
@@ -51,7 +68,7 @@
     const saved=readSaved();
     const ids=new Set(saved.map(order=>String(order.id)));
     const demoOrder={id:1,course:'授课反馈产品验收-英联邦学科-ALEVEL-商务&会计-1v1-新增',created:'2026-11-02 11:16:55',type:'1V1排课单',attribute:'新增排课单',status:'处理中',handler:'李春玲',applicant:'李春玲',start:'2026-11-02',finished:'--',method:'智能',hours:20,...demo};
-    return [...saved,combinedDemo,...mockOrders,...(ids.has('1')?[]:[demoOrder])];
+    return [pendingAnalysisDemo,...saved,combinedDemo,...mockOrders,...(ids.has('1')?[]:[demoOrder])];
   };
   const individualOrders=()=>allOrders().flatMap(order=>assignment.combined(order)?assignment.children(order):[assignment.apply(order)]);
   const listOrders=()=>mode==='individual'?individualOrders():allOrders().filter(assignment.combined).map(order=>{
@@ -104,7 +121,8 @@
     const current=orders.slice((page-1)*pageSize,page*pageSize);
     $('#orderListRows').innerHTML=current.length?current.map(order=>{
       const key=String(order.id);
-      return `<tr><td><input type="checkbox" data-order-select="${esc(key)}" aria-label="选择${esc(order.course)}" ${selected.has(key)?'checked':''}></td><td class="order-list-name"><button type="button" class="order-list-view order-list-name-link" data-order-view="${esc(key)}" title="${esc(order.course)}">${esc(order.course)}</button></td><td>${esc(order.type||'1V1排课单')}</td><td>${esc(order.attribute||'新增排课单')}</td><td>${esc(order.method||'--')}</td><td>${esc(order.status||'处理中')}</td><td>${esc(hoursOf(order))}</td><td>${esc(order.created||'--')}</td><td>${esc(order.finished||'--')}</td><td>${esc(order.applicant||'--')}</td><td>${esc(order.handler||'--')}</td><td>${esc(order.classTeacher||'--')}</td><td><button type="button" class="order-list-view" data-order-view="${esc(key)}">查看</button></td></tr>`;
+      const badge=assignment.isChild(order)?'<span class="order-origin-badge">组合</span>':'';
+      return `<tr><td><input type="checkbox" data-order-select="${esc(key)}" aria-label="选择${esc(order.course)}" ${selected.has(key)?'checked':''}></td><td class="order-list-name"><button type="button" class="order-list-view order-list-name-link" data-order-view="${esc(key)}" title="${esc(order.course)}">${badge}${esc(order.course)}</button></td><td>${esc(order.type||'1V1排课单')}</td><td>${esc(order.attribute||'新增排课单')}</td><td>${esc(order.method||'--')}</td><td>${esc(order.status||'处理中')}</td><td>${esc(hoursOf(order))}</td><td>${esc(order.created||'--')}</td><td>${esc(order.finished||'--')}</td><td>${esc(order.applicant||'--')}</td><td>${esc(order.handler||'--')}</td><td>${esc(order.classTeacher||'--')}</td><td><button type="button" class="order-list-view" data-order-view="${esc(key)}">查看</button></td></tr>`;
     }).join(''):'<tr><td colspan="13" class="order-list-empty">暂无符合条件的排课单</td></tr>';
     $('#orderListSelectAll').checked=!!current.length&&current.every(order=>selected.has(String(order.id)));
     $('#orderListSelectAll').indeterminate=current.some(order=>selected.has(String(order.id)))&&!$('#orderListSelectAll').checked;
