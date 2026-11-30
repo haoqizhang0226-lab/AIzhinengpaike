@@ -831,7 +831,7 @@
   }
 
   function consultPickerUrl(payload) {
-    return '教务端/index.html?v=consult-requirement-analysis#flow-order='+encodeURIComponent(JSON.stringify(payload));
+    return 'educator.html?v=consult-requirement-analysis#flow-order='+encodeURIComponent(JSON.stringify(payload));
   }
 
   function openConsultTeachers(item,{replaceAdvisorTeachers=false,processAssignedConsult=false}={}) {
@@ -1045,7 +1045,7 @@
   }
 
   function canExportConsultPreplan(item) {
-    return !!(item && completeStatus(item.status) && item.preview?.lessons?.length);
+    return !!((completeStatus(item?.status) || item?.status === '待确认') && hasPreplan(item));
   }
 
   function consultPlanSummary(item,lessons,courseTotals,selection) {
@@ -1101,7 +1101,7 @@
       return '<tr data-course-index="'+index+'" data-duration-hours="'+safe(duration)+'"><td>'+safe(lesson.date+' '+start+'—'+end)+'</td><td>'+display(weekdayOf(lesson.date))+'</td><td>'+display(courseName)+'</td><td>'+display(String(lesson.teacher||'').replace(/\([^)]*\)/,''))+'</td><td>'+display(course.mode)+'</td><td>'+display(course.mode==='线上'?'--':course.campus)+'</td><td>'+safe(duration)+' 课时</td></tr>';
     }).join('');
     const exportAction = canExportConsultPreplan(item)
-      ? '<div class="smart-consult-preplan-actions"><button type="button" data-consult-export>导出排课方案</button></div>'
+      ? '<div class="smart-consult-preplan-actions"><button type="button" data-consult-export>导出预排方案</button></div>'
       : '';
     return '<div class="smart-consult-preplan"><div class="smart-consult-preplan-heading"><h4>预排方案</h4>'+picker+exportAction+'</div>'+
       consultPlanSummary(item,lessons,courseTotals,selection)+
