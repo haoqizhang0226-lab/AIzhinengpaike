@@ -257,7 +257,7 @@ window.homeroomRenewalForm = (() => {
     const frame = document.createElement('iframe');
     frame.className = 'hr-renewal-schedule-frame';
     frame.title = '续排方案排课';
-    frame.src = `教务端/index.html?embed-homeroom-supplement=1#flow-order=${encodeURIComponent(JSON.stringify(order))}`;
+    frame.src = `educator.html?embed-homeroom-supplement=1#flow-order=${encodeURIComponent(JSON.stringify(order))}`;
     dialog.append(frame);
     const cleanup = () => {
       window.removeEventListener('message', receive);

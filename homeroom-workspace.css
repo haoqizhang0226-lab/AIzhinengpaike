@@ -180,11 +180,47 @@ button.hr-header-icon { padding: 0; border: 0; background: none; }
 .hr-original-lesson { margin: 0 0 16px; padding: 12px; border: 1px solid #dce8f8; border-radius: 5px; background: #f3f8ff; line-height: 1.6; }
 .hr-original-lesson strong { display: block; color: #263a55; }
 .hr-original-lesson span { color: #536783; }
-.hr-change-types, .hr-change-time { min-width: 0; margin: 0; padding: 0; border: 0; }
-.hr-change-types { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 18px; }
-.hr-change-types legend { padding: 0 0 8px; font-weight: 600; }
-.hr-change-types label { display: flex; align-items: center; gap: 5px; padding: 8px; border: 1px solid var(--hr-border); border-radius: 4px; cursor: pointer; }
-.hr-change-types label:has(input:checked) { border-color: #3282ef; background: #eef6ff; color: #215eae; }
+.hr-change-time { min-width: 0; margin: 0; padding: 0; border: 0; }
+.hr-lesson-change-menu {
+  position: fixed;
+  inset: 0 auto auto 0;
+  overflow: visible;
+  width: 152px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 5px;
+  border: 1px solid var(--hr-border);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 24px #172c4d26;
+  font: inherit;
+}
+.hr-lesson-change-menu::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: var(--hr-popover-arrow, 50%);
+  width: 8px;
+  height: 8px;
+  border-left: 1px solid var(--hr-border);
+  border-top: 1px solid var(--hr-border);
+  background: #fff;
+  transform: translateX(-50%) rotate(45deg);
+}
+.hr-lesson-change-menu.opens-above::before { top: auto; bottom: -5px; transform: translateX(-50%) rotate(225deg); }
+.hr-lesson-change-menu button {
+  display: block;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #172c4d;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.hr-lesson-change-menu button:is(:hover, :focus-visible) { background: #eef6ff; color: #215eae; }
 .hr-change-preview { margin-top: 14px; padding: 12px; border: 1px solid #dce8f8; border-radius: 4px; background: #f3f8ff; line-height: 1.65; }
 .hr-change-preview p { margin: 3px 0; }
 .hr-hold-label { color: #ac650e; }

@@ -346,7 +346,7 @@ $('orderConsultModalFooter').addEventListener('click',event=>{
 });
 window.addEventListener('sales-consult-ready',()=>{const order=allOrders.find(item=>item.id===state.currentOrderId);if(order)renderOrderConsultCard(order)});
 function educatorWorkspaceHref(order){
-  return order?.submission?`教务端/index.html?v=20261110g#flow-order=${encodeURIComponent(JSON.stringify(order))}`:'教务端/index.html?v=20261110g';
+  return order?.submission?`educator.html?v=20261110g#flow-order=${encodeURIComponent(JSON.stringify(order))}`:'educator.html?v=20261110g';
 }
 $('educatorWorkspaceTab').onclick=event=>{
   const order=allOrders.find(item=>item.id===state.currentOrderId&&item.submission);
@@ -476,7 +476,7 @@ function openHomeroomSupplement(submission){
   const frame=document.createElement('iframe');
   frame.title='补充排课要求';
   const order={id:Date.now(),submission,course:courseNameForSubmission(submission),source:'homeroom'};
-  frame.src=`教务端/index.html?embed-homeroom-supplement=1#flow-order=${encodeURIComponent(JSON.stringify(order))}`;
+  frame.src=`educator.html?embed-homeroom-supplement=1#flow-order=${encodeURIComponent(JSON.stringify(order))}`;
   drawer.append(frame);
   document.body.append(drawer);
   let created=false;

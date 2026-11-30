@@ -26,11 +26,11 @@
   <link rel="stylesheet" href="edu-requirement-conversation.css?v=20261110g&amp;rev=0a1ac93f8456">
   <link rel="stylesheet" href="edu-flow-integration.css?v=20261110g&amp;rev=753dd944386a">
   <link rel="stylesheet" href="precheck.css?v=20261116a&amp;rev=4f39f6c3a602">
-  <link rel="stylesheet" href="precheck-four-categories.css?v=20261115d&amp;rev=612a137cbe14">
-  <link rel="stylesheet" href="edu-teacher-direct-v32.css?v=20261127-teacher-requirements-dialog&amp;rev=71d9a8a33283">
+  <link rel="stylesheet" href="precheck-four-categories.css?v=20261115d&amp;rev=cd2588fbadb7">
+  <link rel="stylesheet" href="edu-teacher-direct-v32.css?v=educator-module-headings&amp;rev=9a96c2eaa3a4">
   <link rel="stylesheet" href="workspace-tabs.css?v=20261110g&amp;rev=d2a78036e386">
   <link rel="stylesheet" href="workspace-unified.css?v=20261110g&amp;rev=f334029a81c8">
-  <link rel="stylesheet" href="edu-consult-preview.css?v=consult-preplan-teachers&amp;rev=018d91893e29">
+  <link rel="stylesheet" href="edu-consult-preview.css?v=consult-requirement-analysis&amp;rev=3ca699f9d7f7">
   <link rel="stylesheet" href="edu-teacher-selection-layout-v32.css?v=20261127-consult-matching-review&amp;rev=aaab68213a8c">
   <link rel="stylesheet" href="edu-package-order.css?v=20261110g&amp;rev=1a35eae6f657">
   <link rel="stylesheet" href="edu-educator-consult-link.css?v=consult-transfer-detail&amp;rev=14722ff76684">
@@ -43,7 +43,7 @@
   <link rel="stylesheet" href="prototype-notes.css?v=20261116-full-tabs&amp;rev=e00d38cb1347">
   <link rel="stylesheet" href="analysis-motion.css?v=20261126&amp;rev=907768c50ded">
   <link rel="stylesheet" href="scheduling-drawers.css?v=order-requirements-status&amp;rev=eefac0bc917e">
-  <link rel="stylesheet" href="edu-teacher-picker.css?v=order-approval-results&amp;rev=d9db596a273a">
+  <link rel="stylesheet" href="edu-teacher-picker.css?v=educator-module-headings&amp;rev=620d02b15632">
   <link rel="stylesheet" href="teacher-availability-calendar.css?v=1&amp;rev=6a4aa8dc59ce">
 </head>
 <body class="educator-workspace">
@@ -165,7 +165,7 @@
 
   <div class="modal-backdrop" id="modalBackdrop" hidden>
     <section class="wizard" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
-      <header class="wizard-header"><div class="wizard-title"><span class="wizard-icon">✦</span><strong id="wizardTitle">补充排课要求</strong></div><div class="wizard-header-actions"><button type="button" id="viewTeacherStrategy" class="btn teacher-strategy-review-button" aria-haspopup="dialog" hidden>查看排课策略</button><button type="button" id="viewFlowRequirements" class="flow-view-requirements" aria-haspopup="dialog" hidden>查看排课要求</button><button type="button" id="viewTeacherRequirements" class="btn" aria-haspopup="dialog" hidden>查看老师要求</button><button type="button" id="viewOrderApprovalResults" class="btn" aria-haspopup="dialog" hidden>查看审批结果</button></div><button class="icon-button" id="closeWizard" aria-label="关闭">×</button></header>
+      <header class="wizard-header"><div class="wizard-title"><span class="wizard-icon">✦</span><strong id="wizardTitle">补充排课要求</strong></div><div class="wizard-header-actions"><button type="button" id="viewTeacherStrategy" class="btn teacher-strategy-review-button" aria-haspopup="dialog" hidden>查看排课策略</button><button type="button" id="viewFlowRequirements" class="flow-view-requirements" aria-haspopup="dialog" hidden>查看排课要求</button><button type="button" id="viewTeacherRequirements" class="btn" aria-haspopup="dialog" hidden>查看老师要求</button><button type="button" id="refreshTeacherApprovalStatus" class="btn" hidden>更新审批状态</button><button type="button" id="viewOrderApprovalResults" class="btn" aria-haspopup="dialog" hidden>查看审批结果</button></div><button class="icon-button" id="closeWizard" aria-label="关闭">×</button></header>
       <div class="wizard-body" id="wizardBody"></div>
       <footer class="wizard-footer" id="wizardFooter"></footer>
     </section>
@@ -181,14 +181,14 @@
   <script src="flow-demo-order.js?v=20261126-analysis-states&amp;rev=289fd8bda597"></script>
   <script src="student-slot-locks.js?rev=a7511d0c6595"></script>
   <script src="analysis-motion.js?v=20261126&amp;rev=bf6e8f6d298c"></script>
-  <script src="order-analysis-summary.js?v=order-requirements-status&amp;rev=0eadb613d836"></script>
+  <script src="order-analysis-summary.js?v=homeroom-analysis&amp;rev=41fc81a0ec41"></script>
   <script src="teacher-level-picker.js?v=2&amp;rev=dfa0c7389431"></script>
   <script src="consult-preplan-pdf.js?v=teacher-availability-export&amp;rev=7c125b642bb0"></script>
   <script src="teacher-availability-calendar.js?v=1&amp;rev=8a1490603fec"></script>
   <script src="scheduling-approvals.js?v=1&amp;rev=4b0a54a421a8"></script>
   <script src="package-order-assignment.js?v=schedule-details&amp;rev=bf7ded106455"></script>
-  <script src="edu-app.js?v=schedule-details&amp;rev=f8b4e033e0d5"></script>
-  <script src="edu-order-list-v32.js?v=schedule-details&amp;rev=0b896db0d245"></script>
+  <script src="edu-app.js?v=unified-requirement-edit&amp;rev=871ef660e272"></script>
+  <script src="edu-order-list-v32.js?v=pending-analysis-demo&amp;rev=542044423b84"></script>
   <script src="class-remarks.js?v=20261114b&amp;rev=fc9a0ce2b08d"></script>
   <script src="edu-class-management.js?v=20261114b&amp;rev=6556d7e8392c"></script>
   <script src="edu-schedule-log-drawer.js?v=20261114b&amp;rev=f6afe89a66b8"></script>
