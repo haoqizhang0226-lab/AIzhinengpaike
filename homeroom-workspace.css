@@ -303,6 +303,8 @@ button.hr-header-icon { padding: 0; border: 0; background: none; }
 .hr-service-dialog-body { display: grid; gap: 12px; padding: 18px; }
 .hr-service-dialog-body dl { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 12px; margin: 0; }
 .hr-service-dialog-body dd { margin: 0; overflow-wrap: anywhere; }
+.hr-service-order-requirements { border-top:1px solid #e5edf5; padding-top:12px; }
+.hr-service-order-requirements h3 { margin:0 0 10px; font-size:14px; }
 .hr-service-dialog-body label { display: grid; grid-template-columns: 100px minmax(0, 1fr); align-items: center; gap: 12px; }
 .hr-service-dialog-body input { width: 100%; min-height: 30px; padding: 4px 8px; border: 1px solid var(--hr-input); border-radius: 3px; }
 .hr-service-dialog:has(.hr-renewal-form) { width: min(960px, calc(100vw - 32px)); }

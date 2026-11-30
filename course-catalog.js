@@ -20,9 +20,17 @@ window.prototypeCourseCatalog = (() => {
     Object.hasOwn(courseHierarchy[division],system)) || '';
   const itemsFor = (division,system) => courseHierarchy[division]?.[system] || [];
   const courseSystems = Object.values(courseHierarchy).flatMap(group => Object.keys(group));
+  const consultCourseItem = (system,item) => system==='高端竞赛'&&item==='高端竞赛'?'高阶竞赛':item;
+  const consultProgressField = ({system,item}) => system==='高端竞赛'&&consultCourseItem(system,item)==='高阶竞赛'
+    ? {label:'目前成绩',key:'studentResult'} : {label:'学生水平',key:'studentLevel'};
+  const consultStudentLevels = ['先修/同步-B及以上','先修/同步-B及以下','备考-B及以上','不限'];
+  const consultCampuses = ['舜元中心','雅仕校区','鸿寿校区','浦东校区','苏悦校区','望京校区','海淀校区','南山校区'];
   function catalogFor(item) {
+    if (item === '高阶竞赛') item = '高端竞赛';
     let source = catalogRows;
-    if (item === '托福' || item === '雅思') {
+    if (item === 'ALEVEL') {
+      source = [...catalogRows, ['数学','CAIE','AS','线下']];
+    } else if (item === '托福' || item === '雅思') {
       source = ['听力','口语','阅读','写作'].flatMap(subject => [[subject,'--','--','线上'],[subject,'--','--','线下']]);
     } else if (item === '择校') {
       source = ['综合','数学','英语','物理','化学'].flatMap(subject => [[subject,'--','8年级','线下'],[subject,'--','8年级','线上']]);
@@ -39,5 +47,5 @@ window.prototypeCourseCatalog = (() => {
     }
     return source.map(([subject,board,grade,mode]) => ({subject,board,grade,mode}));
   }
-  return {courseSystems, divisionForSystem, itemsFor, catalogFor};
+  return {courseSystems, divisionForSystem, itemsFor, catalogFor,consultCourseItem,consultProgressField,consultStudentLevels,consultCampuses};
 })();

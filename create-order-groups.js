@@ -420,7 +420,7 @@
       const alreadyImported = !!groups.querySelector('tbody tr[data-consult-course-index="' + index + '"]');
       if (event.target.checked && match && !alreadyImported && ![...group.querySelectorAll('tbody tr')].some(row => keyFor(row.createCourseData || {}) === keyFor(match))) {
         const meta = packageMeta(packageName);
-        const row = makeRow({...match,system:meta.system,item:meta.item,classType:'1v1',package:packageName,
+        const row = makeRow({...match,system:meta.system,item:meta.item,classType:source.classType||'1v1',package:packageName,
           studentLevel:source.studentLevel || levelOptions[0],expectedGrade:source.expectedGrade || '',
           historicalTeacher:source.historicalTeacher || '无',campus:match.mode === '线上' ? '' : source.campus || '舜元中心',
           hours:source.hours || 0,currentTeacher:source.currentTeacher || '无',teacherDiscussed:source.teacherDiscussed || '是'});

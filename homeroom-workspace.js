@@ -114,7 +114,7 @@
   let initialLessonValues = null;
   let roomCampus = '';
   const aiChangeDialog = document.createElement('dialog');
-  aiChangeDialog.className = 'hr-order-form-dialog';
+  aiChangeDialog.className = 'hr-order-form-dialog hr-change-frame-dialog';
   aiChangeDialog.setAttribute('aria-label', '变更排课');
   document.body.append(aiChangeDialog);
   let nextLessonId = lessons.length + 1;

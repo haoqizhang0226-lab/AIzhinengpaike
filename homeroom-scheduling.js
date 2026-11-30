@@ -7,13 +7,17 @@
   createDialog.className = 'hr-order-form-dialog';
   createDialog.setAttribute('aria-label', '新增1V1排课单');
   document.body.append(createDialog);
-  createDialog.addEventListener('close', () => createDialog.replaceChildren());
+  createDialog.addEventListener('close', () => {
+    createDialog.classList.remove('hr-scheduling-active');
+    createDialog.replaceChildren();
+    if (page?.rows === orders) renderRows();
+  });
   const student = '授课反馈产品验收';
   const owner = '李春玲';
   const defaultPackage = '英联邦-英联邦学科-ALEVEL-1v1';
   const computer = 'ALEVEL-计算机-AQA-线上';
   const biology = 'ALEVEL-生物-OCR-线下';
-  const statuses = ['待分配', '处理中', '已完成', '已驳回', '已撤回'];
+  const statuses = ['待分配', '处理中', '已完成', '已驳回', '已撤回', '待提交'];
   const properties = ['新增排课单', '变更排课单'];
   const types = ['1V1排课单', '预设班排课单', '自组班排课单'];
   const orders = [
@@ -161,10 +165,12 @@
     renderRows();
   }
 
-  function openCreateOrder() {
+  function openCreateOrder(draftId) {
     const frame = document.createElement('iframe');
     frame.title = '新增1V1排课单';
-    frame.src = 'index.html?embed-homeroom-order=1';
+    const params = new URLSearchParams({'embed-homeroom-order':'1',v:'ai-draft-resume',dedicated:String(dedicated)});
+    if(draftId)params.set('resume-order-draft',draftId);
+    frame.src = 'index.html?'+params;
     createDialog.replaceChildren(frame);
     createDialog.showModal();
   }
@@ -198,6 +204,12 @@
       addSubmittedOrder(event.data.order);
     }
     if (event.data?.kind === 'homeroom-order-close') createDialog.close();
+    if (event.data?.kind === 'homeroom-order-draft-saved') {
+      setOrderMode('individual');
+      createDialog.close();
+    }
+    if (event.data?.kind === 'homeroom-drawer-open') createDialog.classList.add('hr-scheduling-active');
+    if (event.data?.kind === 'homeroom-drawer-close') createDialog.classList.remove('hr-scheduling-active');
   });
 
   function orderCourses(courses) {
@@ -211,9 +223,17 @@
   }
 
   function renderRows() {
-    const source = page.rows === orders && orderMode === 'combined' ? combinedOrders.map(order => ({
+    let source = page.rows === orders && orderMode === 'combined' ? combinedOrders.map(order => ({
       ...order, status: order.suborders.every(item => item.status === statuses[4]) ? statuses[4] : order.status
     })) : page.rows;
+    if(page.rows===orders && orderMode==='individual'){
+      let drafts=[];
+      try { drafts=JSON.parse(localStorage.getItem('teacher-scheduling-v3-pending-submissions-homeroom')||'[]'); } catch {}
+      if(Array.isArray(drafts))source=[...drafts.filter(draft=>draft.savedForLater).map(draft=>({
+        draftId:draft.id,name:draft.course,start:draft.created,type:types[0],handler:'--',status:'待提交',
+        end:'--',applicant:owner,property:properties[0],dedicated:draft.dedicated??true
+      })),...source];
+    }
     const results = source.filter(row => row.dedicated === dedicated && Object.entries(filters).every(([key, value]) => {
       if (!value.trim()) return true;
       if (key === 'from') return row.created.slice(0, 10) >= value;
@@ -227,8 +247,8 @@
     panel.querySelector('tbody').innerHTML = pageRows.map((row, index) => `
       <tr data-row="${index}">
         ${page.columns.map(([key]) => `<td title="${escape(row[key])}">${page.rows === orders && key === 'name'
-          ? action('view', (row.combined ? '<span class="order-origin-badge">组合</span>' : '') + escape(row[key])) : escape(row[key])}</td>`).join('')}
-        <td>${page.rows === orders ? (!row.suborders && row.status === '待分配' ? action('withdraw', '撤回') : '')
+          ? action(row.draftId?'resume':'view', (row.combined ? '<span class="order-origin-badge">组合</span>' : '') + escape(row[key])) : escape(row[key])}</td>`).join('')}
+        <td>${page.rows === orders ? (row.draftId ? action('resume','去提交') : !row.suborders && row.status === '待分配' ? action('withdraw', '撤回') : '')
           : action('preview', '预览') + action('view', '查看') + action('delete', '删除')}</td><td></td>
       </tr>`).join('') || `<tr><td colspan="${page.columns.length + 2}" class="hr-empty">暂无数据</td></tr>`;
     const pagination = panel.querySelector('.hr-pagination');
@@ -254,6 +274,7 @@
   }
 
   function openDialog(actionName, row) {
+    if(actionName==='resume'&&row?.draftId){openCreateOrder(row.draftId);return;}
     const dialog = panel.querySelector('dialog');
     const ordersPage = page.rows === orders;
     if (actionName === 'add' && !ordersPage) {
@@ -271,7 +292,7 @@
     const verb = actionName === 'delete' ? '删除' : '撤回';
     const title = removing ? verb + (ordersPage ? '排课单' : '续排方案')
       : actionName === 'preview' ? '续排方案预览' : row?.suborders ? '组合排课单详情' : ordersPage ? '排课单详情' : '续排方案详情';
-    const details = row ? page.columns.map(([key, label]) => `<dt>${label}</dt><dd>${escape(row[key])}</dd>`).join('') : '';
+    const details = row ? page.columns.filter(([key]) => !ordersPage || key !== 'status').map(([key, label]) => `<dt>${label}</dt><dd>${escape(row[key])}</dd>`).join('') : '';
     const packages = row?.suborders ? `<dt>包含排课单</dt><dd class="hr-combined-suborders">${row.suborders.map((item, index) =>
       `<section>排课单名称：<button type="button" class="hr-service-link" data-suborder="${index}">${escape(item.name)}</button>${orderCourses(item.courses)}</section>`).join('')}</dd>`
       : row?.packageName ? `<dt>课时包</dt><dd>${escape(row.packageName)}${orderCourses(row.courses)}</dd>` : '';
@@ -285,11 +306,17 @@
       <dt>结课日期</dt><dd>${escape(submission.end || '排完全部课程结束')}</dd>
       ${submission.schedulingHandler === 'self'
         ? `<dt>班课班主任</dt><dd>${escape(submission.classOwner || '学生的专属班主任')}</dd>`
-        : `<dt>排课时间要求</dt><dd>${escape(submission.requirement || '--')}</dd>`}
-      ${row.supplements?.length ? `<dt>排课时间要求补充</dt><dd>${row.supplements.map(item => escape([item.text, ...(item.attachments || [])].filter(Boolean).join('、'))).join('<br>')}</dd>` : ''}` : '';
+        : ''}` : '';
+    const {requirementsHeading,historyMarkup,preciseDescription}=window.orderAnalysisSummary;
+    const orderRequirements=ordersPage&&row ? `<section class="hr-service-order-requirements"><h3>${requirementsHeading(row.status)}</h3>
+      ${request?`<dl>${request}</dl>`:''}
+      ${historyMarkup('排课时间要求',{
+        text:submission?.originalTimeRequirement??(submission?.requirement||preciseDescription(submission?.preciseTime)),
+        attachments:submission?.requirementAttachments,supplements:row.supplements
+      })}</section>` : '';
     dialog.innerHTML = `<form method="dialog"><header><h2 id="hrServiceDialogTitle">${title}</h2><button type="button" class="hr-dialog-close" aria-label="关闭">×</button></header>
       <div class="hr-service-dialog-body">${removing
-        ? `<p>确认${verb}「${escape(row.name)}」？</p>` : `<dl>${details}${packages}${renewal}${request}</dl>`}</div>
+        ? `<p>确认${verb}「${escape(row.name)}」？</p>` : `<dl>${details}${packages}${renewal}${ordersPage?'':request}</dl>${orderRequirements}`}</div>
       <footer><button type="button" class="hr-button" data-dismiss>${removing ? '取消' : '关闭'}</button>
       ${removing ? `<button type="submit" class="hr-button hr-primary">确认${verb}</button>` : ''}</footer></form>`;
     dialog.querySelectorAll('.hr-dialog-close, [data-dismiss]').forEach(button => button.addEventListener('click', () => dialog.close()));

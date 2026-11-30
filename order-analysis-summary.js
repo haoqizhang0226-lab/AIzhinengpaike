@@ -1,28 +1,39 @@
 (() => {
   const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
   const fileNames = files => [...new Set((files||[]).map(file=>typeof file==='string'?file:file?.name).filter(Boolean))].join('、');
-  function fieldGroups({submission={},supplements=[],replyText='',supplementFiles=[]}={}){
-    const extra=submission.extra||{};
-    const precise=submission.preciseTime;
+  const preciseDescription = precise => {
+    if(!precise)return '';
     const weekdays=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
-    const originalImages=fileNames(submission.requirementAttachments);
-    const addedFiles=fileNames([...supplements.flatMap(item=>item?.attachments||[]),...supplementFiles]);
-    const addedText=replyText||supplements.map(item=>typeof item==='string'?item:item?.text).filter(Boolean).join('\n');
+    const days=(precise.weekdays||[]).map(day=>weekdays[day]).filter(Boolean).join('、')||'每天';
+    const times=[...(precise.slots||[]),...(precise.custom||[]).map(([start,end])=>`${start}-${end}`)].join('、');
+    return [days,times].filter(Boolean).join(' ');
+  };
+  const hasContent = entry => typeof entry==='string'?entry.trim():entry?.text?.trim()||fileNames(entry?.attachments);
+  function historyMarkup(label,{text='',attachments=[],supplements=[],descriptionList=false}={}){
+    const renderEntry=(entry,title='')=>{
+      const content=typeof entry==='string'?entry:entry.text;
+      const files=fileNames(entry.attachments);
+      return `<div class="requirement-history-entry ${title?'is-supplement':'is-original'}">${title?`<strong class="requirement-history-badge">${title}</strong>`:''}${content||!files?`<p>${esc(content||'--')}</p>`:''}${files?`<p class="requirement-history-files">${esc(files)}</p>`:''}</div>`;
+    };
+    const heading=descriptionList?'dt':'strong';
+    const body=descriptionList?'dd':'div';
+    return `<div class="requirement-history"><${heading} class="requirement-history-title">${esc(label)}</${heading}><${body} class="requirement-history-entries">${renderEntry({text,attachments})}${supplements.filter(hasContent).map((entry,index)=>renderEntry(entry,`补充要求${index+1}`)).join('')}</${body}></div>`;
+  }
+  function requirementsHeading(status){
+    return `<span class="order-requirements-heading">排课要求<span class="order-requirements-status" aria-label="排课单状态：${esc(status||'--')}">${esc(status||'--')}</span></span>`;
+  }
+  function fieldGroups({submission={},supplements=[]}={}){
+    const extra=submission.extra||{};
     const specifiedEnd=submission.endMode==='SPECIFIED_DATE'||(!submission.endMode&&!!submission.end);
     return [
       {title:'排课要求',fields:[
         ['开课日期',submission.start,{compact:true}],
         ['结课日期',specifiedEnd?submission.end:'排完全部课程结束',{compact:true}],
         ['排课类型',submission.type,{compact:true}],
-        ['时间要求',submission.time||(precise?'精准排课':'')],
-        ...(precise?[
-          ['星期',(precise.weekdays||[]).map(day=>weekdays[day]).filter(Boolean).join('、')||'每天'],
-          ['上课时间',[...(precise.slots||[]),...(precise.custom||[]).map(([start,end])=>`${start}-${end}`)].join('、')]
-        ]:[]),
-        ['排课时间要求',submission.requirement,{multiline:true}],
-        ['时间要求相关图片',originalImages,{attachment:true}],
-        ...(addedText?[['排课时间要求补充',addedText,{multiline:true}]]:[]),
-        ...(addedFiles?[['补充附件',addedFiles,{attachment:true}]]:[]),
+        ['排课时间要求',historyMarkup('排课时间要求',{
+          text:submission.originalTimeRequirement??(submission.requirement||preciseDescription(submission.preciseTime)),
+          attachments:submission.requirementAttachments,supplements
+        }),{history:true}],
         ['老师风格',extra.teacherStyles?.join('、')],
         ['老师性别',extra.teacherGender],
         ['目前校内进度/需要听的知识点',extra.progress,{multiline:true}],
@@ -38,6 +49,7 @@
     ];
   }
   function aiPrecheckDetail(label,value,options={}){
+    if(options.history)return value;
     const valueHtml=options.attachment&&value&&value!=='--'
       ?`<span class="ai-precheck-detail-link">${esc(value)}</span>`
       :esc(value||'--');
@@ -65,5 +77,5 @@
       </div></section>
       <section class="ai-precheck-readonly-card"><h2>课程信息</h2>${packageCards}</section>${detailCards}`;
   }
-  window.orderAnalysisSummary={render,fieldGroups};
+  window.orderAnalysisSummary={render,fieldGroups,historyMarkup,preciseDescription,requirementsHeading};
 })();

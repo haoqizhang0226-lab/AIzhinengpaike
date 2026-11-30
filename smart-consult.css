@@ -29,21 +29,6 @@
 .smart-consult-status.processing{background:#eaf3ff;color:#2674d3}.smart-consult-status.finished{background:#eaf7f0;color:#269566}
 .smart-consult-status.withdrawn{background:#eef0f3;color:#7a8799}
 .smart-consult-status.pending{background:#fff3df;color:#a86e12}
-.smart-consult-educator-plan .smart-consult-plan-label{display:block;margin:0 0 8px;color:#607790;font-size:12px}
-.smart-consult-educator-plan textarea{display:block;box-sizing:border-box;width:100%;min-height:110px;padding:10px 12px;border:1px solid #ccd9e8;border-radius:4px;resize:vertical;font-family:inherit;font-size:13px;line-height:1.6;color:#283f5d}
-.smart-consult-educator-plan .smart-consult-plan-upload{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:7px 11px;border:1px solid #96beef;border-radius:4px;color:#2674d3;font-size:12px;cursor:pointer}
-.smart-consult-educator-plan .smart-consult-plan-upload input{max-width:190px;font-size:11px}
-.smart-consult-plan-text{white-space:pre-wrap;color:#283f5d;font-size:13px;line-height:1.7}
-.smart-consult-plan-images{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
-.smart-consult-plan-images>div{position:relative;width:150px;padding:5px;border:1px solid #dce7f3;border-radius:4px;background:#f8fbff}
-.smart-consult-plan-images img{display:block;width:100%;height:95px;object-fit:contain;background:#fff}
-.smart-consult-plan-images span{display:block;overflow:hidden;margin-top:5px;color:#6c7c8f;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
-.smart-consult-plan-images button{position:absolute;top:4px;right:4px;border:0;border-radius:50%;background:#e45454;color:#fff;cursor:pointer}
-.smart-consult-plan-meta{margin:12px 0 0;color:#71849b;font-size:11px}
-.smart-consult-plan-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:14px}
-.smart-consult-plan-actions button{min-height:32px;padding:0 13px;border:1px solid #93b7e7;border-radius:4px;background:#f5f9ff;color:#276fc8;font-size:12px;cursor:pointer}
-.smart-consult-plan-actions button:last-child{border-color:#337ff0;background:#337ff0;color:#fff}
-.smart-consult-plan-actions button:disabled{opacity:.45;cursor:not-allowed}
 .smart-consult-linked{padding:0;border:0;background:none;color:#2d7edf;font-size:12px;cursor:pointer;text-decoration:underline}
 .smart-consult-operations{display:flex;align-items:center;flex-wrap:wrap;gap:6px 11px;white-space:nowrap}
 .smart-consult-operations button{padding:0;border:0;background:none;color:#2d7edf;font-size:12px;cursor:pointer}
@@ -97,6 +82,8 @@
 .smart-consult-course-top label{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;color:#526784;font-size:12px}
 .smart-consult-course-top select{width:175px;height:35px;padding:0 9px;border:1px solid #d4e0ee;border-radius:4px;background:#fff;color:#253f61;font-size:12px}
 .smart-consult-course-top select:disabled{background:#f4f7fb;color:#9aa9bd;cursor:not-allowed}
+.consult-group-levels{display:inline-flex;align-items:center;gap:9px;color:#526784;font-size:12px}
+.consult-group-levels .teacher-level-menu{width:150px}
 .smart-consult-course-top button{height:35px;padding:0 17px;border:1px solid #2e7eec;border-radius:4px;background:#2e7eec;color:#fff;font-size:12px;cursor:pointer}
 .smart-consult-course-top button.smart-consult-remove-group{margin-left:auto;border-color:#d6e0ed;background:#fff;color:#697f98}
 .smart-consult-add-group{height:35px;padding:0 14px;border:1px dashed #8eb9ee;border-radius:4px;background:#f1f7ff;color:#2073d5;font-size:12px;cursor:pointer}
@@ -105,9 +92,6 @@
 .smart-consult-form-table th,.smart-consult-form-table td{height:49px;padding:7px 8px;border:1px solid #e0e8f0;text-align:center;color:#30435e;white-space:nowrap}
 .smart-consult-form-table th{height:39px;background:#f7f9fc;font-weight:600}
 .smart-consult-form-table tbody tr:nth-child(odd){background:#f4f8ff}
-.smart-consult-form-table th:nth-child(1){width:105px}.smart-consult-form-table th:nth-child(2){width:80px}.smart-consult-form-table th:nth-child(3){width:75px}.smart-consult-form-table th:nth-child(4){width:65px}
-.smart-consult-form-table th:nth-child(5),.smart-consult-form-table th:nth-child(6){width:180px}
-.smart-consult-form-table th:nth-child(7){width:90px}.smart-consult-form-table th:nth-child(8){width:135px}.smart-consult-form-table th:nth-child(9){width:120px}.smart-consult-form-table th:nth-child(10){width:180px}.smart-consult-form-table th:nth-child(11){width:70px}
 .smart-consult-form-table select,.smart-consult-form-table input{width:100%;height:29px;padding:0 7px;border:1px solid #d4e0ee;border-radius:3px;background:#fff;color:#334b67;font-size:12px}
 .smart-consult-form-table [data-remove-course]{border:0;background:none;color:#3282eb;font-size:12px;cursor:pointer}
 .smart-consult-hour-step{display:flex;width:100%;align-items:center}
@@ -186,25 +170,47 @@
 .smart-consult-analysis-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 230px);gap:18px;text-align:center;color:#193e6b}
 .smart-consult-analysis-symbol{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#7654ff,#1688ff);color:#fff;font-size:28px;box-shadow:0 9px 25px rgba(45,105,240,.22)}
 .smart-consult-analysis-loading strong{font-size:18px}.smart-consult-analysis-track{width:min(340px,70%);height:5px;border-radius:5px;background:#e3eaf5;overflow:hidden}.smart-consult-analysis-track::after{content:'';display:block;width:42%;height:100%;background:#337fec;animation:consult-scan 1.2s ease-in-out infinite alternate}@keyframes consult-scan{from{transform:translateX(0)}to{transform:translateX(240%)}}
-.smart-consult-issue-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,0.85fr);gap:16px}.smart-consult-issue-layout .smart-consult-detail{margin:0}.smart-consult-issue-text{padding:15px;border:1px solid #f3d4bc;border-radius:5px;background:#fffaf6;color:#a75a1b;line-height:1.7;font-size:13px}.smart-consult-issue-reply{display:flex;flex-direction:column;gap:8px;margin-top:18px;color:#526784;font-size:12px}.smart-consult-issue-reply textarea{min-height:135px;padding:11px;border:1px solid #d4e0ee;border-radius:4px;font:inherit;resize:vertical}
+.smart-consult-issue-text{padding:15px;border:1px solid #f3d4bc;border-radius:5px;background:#fffaf6;color:#a75a1b;line-height:1.7;font-size:13px}.smart-consult-issue-reply{display:flex;flex-direction:column;gap:8px;margin-top:18px;color:#526784;font-size:12px}.smart-consult-issue-reply textarea{min-height:135px;padding:11px;border:1px solid #d4e0ee;border-radius:4px;font:inherit;resize:vertical}
 .smart-consult-teacher-frame{display:block;width:100%;height:100%;border:0;background:#f5f8fc}.smart-consult-drawer.teacher-mode{width:min(1320px,100vw)}.smart-consult-drawer.teacher-mode .smart-consult-drawer-body{padding:0;overflow:hidden}.smart-consult-drawer.teacher-mode .smart-consult-drawer-foot{display:none}
 .smart-consult-drawer.preplan-mode,.smart-consult-drawer.detail-mode{width:min(1500px,100vw)}.smart-consult-drawer.preplan-mode .smart-consult-drawer-body{padding:22px}.smart-consult-drawer.preplan-mode .smart-consult-drawer-foot{display:none}
 .smart-consult-view-layout{display:flex;flex-direction:column;gap:16px}.smart-consult-view-layout>.smart-consult-detail{width:100%;min-width:0;margin:0}.smart-consult-view-layout>.smart-consult-detail:first-child .smart-consult-detail-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.smart-consult-preplan{background:#fff;color:#273c58}.smart-consult-preplan h4{margin:0 0 17px;font-size:15px;font-weight:600;color:#263d5e}.smart-consult-preplan-dates{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:17px;color:#67778d;font-size:12px}.smart-consult-preplan-dates strong{margin-left:10px;color:#293e5e;font-weight:500}.smart-consult-preplan-table-wrap{max-height:calc(100vh - 240px);overflow:auto}.smart-consult-preplan-table{width:100%;border-collapse:collapse;table-layout:fixed;color:#2f415b;font-size:12px}.smart-consult-preplan-table th,.smart-consult-preplan-table td{height:42px;padding:9px 12px;border:1px solid #e3e9f1;text-align:center;overflow-wrap:anywhere}.smart-consult-preplan-table th{height:38px;background:#f8fafc;font-weight:600}.smart-consult-preplan-table th:nth-child(1){width:24%}.smart-consult-preplan-table th:nth-child(2){width:9%}.smart-consult-preplan-table th:nth-child(3){width:27%}.smart-consult-preplan-table th:nth-child(4){width:15%}.smart-consult-preplan-table th:nth-child(5){width:13%}.smart-consult-preplan-table th:nth-child(6){width:12%}.smart-consult-preplan-table tbody tr:nth-child(even){background:#fbfcfe}.smart-consult-preplan-empty{height:72px!important;color:#9ca9ba}.smart-consult-preplan-actions{display:flex;justify-content:flex-end;margin-top:14px}.smart-consult-preplan-actions button{height:34px;padding:0 16px;border:1px solid #337fec;border-radius:4px;background:#337fec;color:#fff;font-size:12px;cursor:pointer}.smart-consult-preplan-actions button:disabled{border-color:#d5deeb;background:#edf1f6;color:#9caabd;cursor:not-allowed}
-@media(max-width:900px){.smart-consult-issue-layout{grid-template-columns:1fr}.smart-consult-schedule-row{align-items:stretch}.smart-consult-drawer.preplan-mode{width:100vw}.smart-consult-view-layout>.smart-consult-detail:first-child .smart-consult-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.smart-consult-preplan-table{min-width:800px}}
+.smart-consult-preplan{background:#fff;color:#273c58}.smart-consult-preplan h4{margin:0 0 17px;font-size:15px;font-weight:600;color:#263d5e}.smart-consult-preplan-table-wrap{max-height:calc(100vh - 240px);overflow:auto}.smart-consult-preplan-table{width:100%;border-collapse:collapse;table-layout:fixed;color:#2f415b;font-size:12px}.smart-consult-preplan-table th,.smart-consult-preplan-table td{height:42px;padding:9px 12px;border:1px solid #e3e9f1;text-align:center;overflow-wrap:anywhere}.smart-consult-preplan-table th{height:38px;background:#f8fafc;font-weight:600}.smart-consult-preplan-table th:nth-child(1){width:24%}.smart-consult-preplan-table th:nth-child(2){width:9%}.smart-consult-preplan-table th:nth-child(3){width:27%}.smart-consult-preplan-table th:nth-child(4){width:15%}.smart-consult-preplan-table th:nth-child(5){width:13%}.smart-consult-preplan-table th:nth-child(6){width:12%}.smart-consult-preplan-table tbody tr:nth-child(even){background:#fbfcfe}.smart-consult-preplan-empty{height:72px!important;color:#9ca9ba}.smart-consult-preplan-actions{display:flex;justify-content:flex-end;margin-top:14px}.smart-consult-preplan-actions button{height:34px;padding:0 16px;border:1px solid #337fec;border-radius:4px;background:#337fec;color:#fff;font-size:12px;cursor:pointer}.smart-consult-preplan-actions button:disabled{border-color:#d5deeb;background:#edf1f6;color:#9caabd;cursor:not-allowed}
+@media(max-width:900px){.smart-consult-schedule-row{align-items:stretch}.smart-consult-drawer.preplan-mode{width:100vw}.smart-consult-view-layout>.smart-consult-detail:first-child .smart-consult-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .smart-consult-drawer.teacher-mode .smart-consult-drawer-head{display:none}
 .smart-consult-detail-preplan .smart-consult-preplan-table-wrap{max-height:520px}
-.smart-consult-preplan-table{min-width:1120px}
-.smart-consult-preplan-table th:nth-child(1){width:17%}
-.smart-consult-preplan-table th:nth-child(2){width:7%}
-.smart-consult-preplan-table th:nth-child(3){width:21%}
-.smart-consult-preplan-table th:nth-child(4){width:12%}
-.smart-consult-preplan-table th:nth-child(5){width:10%}
-.smart-consult-preplan-table th:nth-child(6){width:11%}
-.smart-consult-preplan-table th:nth-child(7){width:9%}
-.smart-consult-preplan-table th:nth-child(8){width:13%}
-.smart-consult-preplan-table td:nth-child(3),.smart-consult-preplan-table td:nth-child(8){text-align:left}
-.smart-consult-preplan-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:17px}.smart-consult-preplan-heading h4{margin:0}.smart-consult-preplan-heading .smart-consult-preplan-actions{margin:0;flex:none}
+.smart-consult-plan-summary{margin:0 0 14px;padding:12px 14px;border:1px solid #e1eaf5;border-radius:6px;background:#f7faff}
+.smart-consult-plan-summary dl{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0}
+.smart-consult-plan-summary dl>div{display:flex;align-items:baseline;gap:8px}
+.smart-consult-plan-summary dt{color:#586f8b;font-size:12px}
+.smart-consult-plan-summary dd{margin:0;color:#263d5e;font-size:13px;font-weight:600}
+.smart-consult-plan-summary .smart-consult-plan-total dd{color:#246fca}
+.smart-consult-plan-course-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin:10px 0 0;padding:9px 0 0;border-top:1px solid #e1eaf5;list-style:none}
+.smart-consult-plan-course-totals li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:12px;overflow-wrap:anywhere}
+.smart-consult-plan-course-totals strong{flex:none;color:#263d5e;white-space:nowrap}
+.smart-consult-plan-teacher{padding:0;border:0;background:none;color:#246fca;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.smart-consult-plan-teacher-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
+.smart-consult-plan-teacher-dialog::backdrop{background:transparent}
+.smart-consult-plan-teacher-dialog iframe{display:block;width:100%;height:100%;border:0}
+@media(max-width:800px){.smart-consult-plan-course-totals{grid-template-columns:minmax(0,1fr)}}
+.smart-consult-preplan-table{min-width:850px}
+.smart-consult-preplan-table th:nth-child(1){width:19%}
+.smart-consult-preplan-table th:nth-child(2){width:8%}
+.smart-consult-preplan-table th:nth-child(3){width:25%}
+.smart-consult-preplan-table th:nth-child(4){width:14%}
+.smart-consult-preplan-table th:nth-child(5){width:11%}
+.smart-consult-preplan-table th:nth-child(6){width:13%}
+.smart-consult-preplan-table th:nth-child(7){width:10%}
+.smart-consult-preplan-table td:nth-child(3){text-align:left}
+.smart-consult-preplan-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:17px}
+.smart-consult-preplan-heading h4{margin:0}
+.smart-consult-detail-preplan>h4{margin:0 0 12px}
+.smart-consult-preplan-heading .smart-consult-preplan-actions{margin:0 0 0 auto;flex:none}
+.smart-consult-preplan-options{display:flex;flex:1 1 auto;flex-wrap:wrap;gap:8px}
+.smart-consult-preplan-options button{padding:6px 11px;border:1px solid #d5e3f5;border-radius:18px;background:#fff;color:#41658e;font:inherit;font-size:12px;cursor:pointer}
+.smart-consult-preplan-options button:hover{border-color:#9182ef}
+.smart-consult-preplan-options button[aria-pressed="true"]{border-color:#7464ed;background:#f1efff;color:#5348d3}
+.smart-consult-preplan-options button:focus-visible{outline:2px solid #5290ff;outline-offset:2px}
+.smart-consult-confirmed-plan-badge{display:inline-block;margin-inline-start:7px;padding:1px 6px;border-radius:9px;background:#def5e8;color:#17633e;font-size:11px;font-weight:600}
 .smart-consult-drawer.create-mode{background:#f7faff}
 .smart-consult-drawer.create-mode .smart-consult-drawer-head{height:58px;min-height:58px;padding:0 16px}
 .smart-consult-drawer.create-mode .smart-consult-drawer-head #consultClose{left:16px}
@@ -217,6 +223,36 @@
 .smart-consult-create-form .smart-consult-edit{padding:0 0 18px;margin-bottom:15px;border-color:#e1eafb;border-radius:9px;box-shadow:0 3px 15px rgba(32,72,123,.035)}
 .smart-consult-create-form .smart-consult-edit h3{position:relative;margin:0 0 16px;padding:14px 18px 14px 32px;border-bottom:1px solid #e2eaf6;border-radius:8px 8px 0 0;background:#f1f6ff;color:#1c3c66;font-size:14px}
 .smart-consult-create-form .smart-consult-edit h3::before{content:'';position:absolute;left:18px;top:15px;width:3px;height:14px;border-radius:3px;background:#4187ff}
+.smart-consult-course-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.smart-consult-course-total{font-size:13px;font-weight:500;white-space:nowrap}
+.smart-consult-course-total output{font-weight:700}
+.smart-consult-required-mark{color:#d43c3c}
+.smart-consult-drawer.issue-mode .smart-consult-drawer-body{min-height:0;overflow:hidden;padding:0}
+.smart-consult-issue-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(310px,1fr);height:100%;min-height:0}
+.smart-consult-issue-summary,.smart-consult-issue-result{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#cdd8e8 transparent}
+.smart-consult-issue-summary{padding:16px;background:#f3f7fc}
+.smart-consult-issue-layout .smart-consult-issue-result{margin:0;padding:18px 20px;border:0;border-left:1px solid #e3eaf3;border-radius:0;background:#fff}
+.smart-consult-issue-basics,.smart-consult-issue-courses{padding:0 18px}
+.smart-consult-readonly-requirements{display:grid;gap:12px;margin:0;padding:0 18px;color:#344b68;font-size:13px;line-height:1.65}
+.smart-consult-detail>.smart-consult-readonly-requirements{padding-inline:0}
+.smart-consult-readonly-requirements>div{display:grid;grid-template-columns:minmax(126px,30%) minmax(0,1fr);gap:12px}
+.smart-consult-readonly-requirements dt{color:#61748e}
+.smart-consult-readonly-requirements dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.smart-consult-issue-result .ai-precheck-upload{width:100%;border:0;text-align:left}
+.smart-consult-issue-attachments{margin-top:10px}
+.smart-consult-issue-attachments:empty{display:none}
+.smart-consult-issue-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px}
+.smart-consult-issue-heading>span{padding:3px 8px;border:1px solid #e99a4b;border-radius:4px;color:#a85a13;font-size:12px;font-weight:500;white-space:nowrap}
+@media(max-width:780px){
+  .smart-consult-drawer.issue-mode .smart-consult-drawer-body{overflow:auto}
+  .smart-consult-issue-layout{display:block;height:auto}
+  .smart-consult-issue-summary,.smart-consult-issue-result{overflow:visible}
+}
+.smart-consult-urgent-dialog{width:min(420px,calc(100vw - 32px));padding:22px;border:1px solid #dce5f1;border-radius:10px;background:#fff;color:#263b59;box-shadow:0 18px 60px #152a4b33}
+.smart-consult-urgent-dialog::backdrop{background:#1726448c}
+.smart-consult-urgent-dialog h2{margin:0;font-size:17px}
+.smart-consult-urgent-dialog p{margin:14px 0 22px;font-size:14px;line-height:1.65}
+.smart-consult-urgent-dialog footer{display:flex;justify-content:flex-end;gap:10px}
 .smart-consult-create-form .smart-consult-customer-grid{display:block;margin:0 18px}
 .smart-consult-create-form .smart-consult-basic-type{margin:0 18px 18px}
 .smart-consult-create-form .smart-consult-customer-field{width:100%}
@@ -230,7 +266,6 @@
 .smart-consult-create-form .smart-consult-form-table{min-width:1050px}
 .smart-consult-create-form .smart-consult-form-table th{background:#eaf2ff;color:#294d7b}
 .smart-consult-create-form .smart-consult-form-table tbody tr:nth-child(odd){background:#fff}
-.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(1){width:9%}.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(2){width:8%}.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(3){width:7%}.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(4){width:7%}.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(5){width:17%}.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(6){width:9%}.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(7){width:13%}.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(8){width:10%}.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(9){width:16%}.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(10){width:4%}
 .smart-consult-create-form #consultAddGroup{margin:2px 18px 0;background:#f8fbff}
 .smart-consult-create-form .smart-consult-total{margin:0 18px}
 .smart-consult-create-form .smart-consult-schedule-row{margin:0 18px 14px;gap:14px}
@@ -246,9 +281,8 @@
 .smart-consult-create-form .smart-consult-choice-field label input{position:absolute;width:1px;height:1px;opacity:0}
 .smart-consult-create-form .smart-consult-choice-field label:has(input:checked){border-color:#7464ed;background:#f1efff;color:#5348d3}
 .smart-consult-create-form .smart-consult-choice-field label:has(input:focus-visible){outline:2px solid #5290ff;outline-offset:2px}
-.smart-consult-drawer.create-mode .smart-consult-drawer-foot button.primary,.smart-consult-drawer.detail-mode .smart-consult-drawer-foot button.reconsult-submit{border:0;background:linear-gradient(100deg,#a900ff,#287aff);font-weight:600}
+.smart-consult-drawer.create-mode .smart-consult-drawer-foot button.primary{border:0;background:linear-gradient(100deg,#a900ff,#287aff);font-weight:600}
 .smart-consult-form-table.create-columns{min-width:1050px}
-.smart-consult-form-table.create-columns th:nth-child(1){width:9%}.smart-consult-form-table.create-columns th:nth-child(2){width:8%}.smart-consult-form-table.create-columns th:nth-child(3){width:7%}.smart-consult-form-table.create-columns th:nth-child(4){width:7%}.smart-consult-form-table.create-columns th:nth-child(5){width:17%}.smart-consult-form-table.create-columns th:nth-child(6){width:9%}.smart-consult-form-table.create-columns th:nth-child(7){width:13%}.smart-consult-form-table.create-columns th:nth-child(8){width:10%}.smart-consult-form-table.create-columns th:nth-child(9){width:16%}.smart-consult-form-table.create-columns th:nth-child(10){width:4%}
 .smart-consult-attachments{display:flex;align-items:flex-start;gap:14px;margin:10px 18px 18px;color:#526784;font-size:12px}.smart-consult-attachments>span{min-width:75px;padding-top:8px}.smart-consult-upload{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 12px;border:1px dashed #98bfff;border-radius:5px;background:#f8fbff;color:#2c72df;cursor:pointer}.smart-consult-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.smart-consult-attachment-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.smart-consult-attachment-chip,.smart-consult-attachment-name{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:5px 8px;margin:2px 5px 2px 0;border:1px solid #dbe7f8;border-radius:4px;background:#f7faff;color:#486585;font-size:11px;overflow-wrap:anywhere}.smart-consult-attachment-chip button{border:0;background:none;color:#8999ad;font-size:15px;line-height:1;cursor:pointer}
 .smart-consult-group-heading{margin:0 0 10px}
 .smart-consult-grouped-table+.smart-consult-grouped-table{margin-top:12px}
@@ -267,6 +301,7 @@
 .smart-consult-table{min-width:2070px}
 .smart-consult-table th:nth-child(1){width:6%}.smart-consult-table th:nth-child(2){width:7%}.smart-consult-table th:nth-child(3){width:8%}.smart-consult-table th:nth-child(4){width:15%}.smart-consult-table th:nth-child(5){width:5%}.smart-consult-table th:nth-child(6){width:7%}.smart-consult-table th:nth-child(7){width:6%}.smart-consult-table th:nth-child(8){width:9%}.smart-consult-table th:nth-child(9){width:6%}.smart-consult-table th:nth-child(10){width:7%}.smart-consult-table th:nth-child(11){width:9%}.smart-consult-table th:nth-child(12){width:8%}.smart-consult-table th:nth-child(13){width:17%}
 .smart-consult-drawer-head-actions{display:flex;align-items:center;gap:14px}
+.smart-consult-drawer-head-actions #consultViewTransfer{width:auto;height:34px;padding:0 13px;border:1px solid #8db8f0;border-radius:4px;background:#f5f9ff;color:#2473cf;font-size:12px;white-space:nowrap}
 .smart-consult-drawer-head-actions label{display:flex;align-items:center;gap:8px;color:#657a98;font-size:12px}
 .smart-consult-drawer-head-actions label[hidden]{display:none}
 .smart-consult-drawer-head-actions select{height:32px;min-width:170px;padding:0 9px;border:1px solid #cbdcf1;border-radius:4px;background:#f7fbff;color:#24588d;font-size:12px;cursor:pointer}
@@ -298,13 +333,14 @@
 .smart-consult-reject-reason{padding:9px 11px;border-left:3px solid #e08a68;border-radius:4px;background:#fff7f3}
 .smart-consult-reject-reason small{color:#a2705a}
 .smart-consult-reject-reason strong{color:#8d4b31;line-height:1.6;white-space:pre-wrap}
-.smart-consult-form-table.create-columns,.smart-consult-create-form .smart-consult-form-table.create-columns{min-width:1490px}
-.smart-consult-form-table.create-columns th:nth-child(5),.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(5){width:15%}
-.smart-consult-form-table.create-columns th:nth-child(6),.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(6){width:15%}
-.smart-consult-form-table.create-columns th:nth-child(9),.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(9){width:10%}
-.smart-consult-form-table.create-columns th:nth-child(10),.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(10){width:4%}
-.smart-consult-form-table.create-columns th:nth-child(3),.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(3){width:6%}
-.smart-consult-form-table.create-columns th:nth-child(4),.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(4){width:6%}
-.smart-consult-form-table.create-columns th:nth-child(7),.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(7){width:8%}
-.smart-consult-form-table.create-columns th:nth-child(8),.smart-consult-create-form .smart-consult-form-table.create-columns th:nth-child(8){width:9%}
+.smart-consult-form-table.create-columns,.smart-consult-create-form .smart-consult-form-table.create-columns{min-width:1240px}
+.smart-consult-form-table.create-columns th:nth-child(1) { width: 9%; }
+.smart-consult-form-table.create-columns th:nth-child(2),
+.smart-consult-form-table.create-columns th:nth-child(3),
+.smart-consult-form-table.create-columns th:nth-child(4) { width: 7%; }
+.smart-consult-form-table.create-columns th:nth-child(5) { width: 22%; }
+.smart-consult-form-table.create-columns th:nth-child(6) { width: 9%; }
+.smart-consult-form-table.create-columns th:nth-child(7) { width: 13%; }
+.smart-consult-form-table.create-columns th:nth-child(8) { width: 17%; }
+.smart-consult-form-table.create-columns th:nth-child(9) { width: 9%; }
 .smart-consult-form-table select:disabled,.smart-consult-create-form .smart-consult-form-table select:disabled{background:#f4f6fa;color:#9ca9ba;cursor:not-allowed}

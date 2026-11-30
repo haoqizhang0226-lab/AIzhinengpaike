@@ -4,6 +4,7 @@ html.embedded-consult .sales-only { display: none !important; }
 #consultPlanFilter { width: 250px; }
 #consultTypeFilter { width: 118px; }
 #consultNumberFilter { width: 190px; }
+#consultCustomerFilter { width: 220px; }
 #consultInitiatorFilter,
 #consultHandlerFilter { width: 146px; }
 
@@ -13,24 +14,22 @@ html.embedded-consult .sales-only { display: none !important; }
 .smart-consult-tabs button.active { color: #287bf2; }
 .smart-consult-tabs button.active::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: #3183f7; content: ''; }
 
-.smart-consult-table { min-width: 2150px; }
-.smart-consult-table th:nth-child(1) { width: 15%; }
-.smart-consult-table th:nth-child(2) { width: 10%; }
-.smart-consult-table th:nth-child(3) { width: 12%; }
-.smart-consult-table th:nth-child(4) { width: 6%; }
-.smart-consult-table th:nth-child(5) { width: 8%; }
-.smart-consult-table th:nth-child(6) { width: 6%; }
-.smart-consult-table th:nth-child(7) { width: 9%; }
-.smart-consult-table th:nth-child(8) { width: 7%; }
-.smart-consult-table th:nth-child(9) { width: 8%; }
-.smart-consult-table th:nth-child(10) { width: 9%; }
-.smart-consult-table th:nth-child(11) { width: 7%; }
-.smart-consult-table th:nth-child(12) { width: 14%; }
-.smart-consult-table th.consult-number-column { width: 155px; }
-.smart-consult-table th.consult-plan-column { width: 290px; }
-.smart-consult-table th.consult-type-column { width: 92px; }
-.smart-consult-table td.consult-type-column { white-space: nowrap; }
-.smart-consult-table td.consult-number-column { white-space: nowrap; }
+.smart-consult-table { min-width: 2300px; }
+.smart-consult-panel .smart-consult-table thead th { width: auto; }
+.smart-consult-table thead th.consult-select-column { width: 44px; }
+.smart-consult-table thead th.consult-number-column { width: 158px; }
+.smart-consult-table thead th.consult-customer-name-column { width: 132px; }
+.smart-consult-table thead th.consult-customer-number-column { width: 128px; }
+.smart-consult-table thead th.consult-plan-column { width: 295px; }
+.smart-consult-table thead th.consult-type-column { width: 88px; }
+.smart-consult-table thead th.consult-approval-column { width: 106px; }
+.smart-consult-table thead th.consult-transfer-time-column { width: 150px; }
+.smart-consult-table :is(.consult-approval-column,.consult-transfer-time-column) { white-space: nowrap; }
+.consult-number-link { padding: 0; border: 0; background: none; color: #2d7edf; font: inherit; cursor: pointer; }
+.consult-number-link:hover { text-decoration: underline; }
+.consult-number-link:focus-visible { outline: 2px solid #337ff0; outline-offset: 3px; }
+.smart-consult-table td:is(.consult-type-column,.consult-number-column,.consult-customer-number-column) { white-space: nowrap; }
+.smart-consult-table .consult-status-column { color: #111; }
 .smart-consult-plan-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .smart-consult-customer-field input[readonly] { background:#f4f6fa; color:#7b8798; cursor:not-allowed; }
 .smart-consult-associate-backdrop { position:fixed; inset:0; z-index:90; background:#1726448c; }
@@ -69,23 +68,10 @@ html.embedded-consult .sales-only { display: none !important; }
 .smart-consult-toolbar { gap: 10px; align-items: center; }
 .smart-consult-toolbar #consultAssign { min-width: 76px; height: 35px; color: #287cf3; border-color: #a9caf7; }
 .smart-consult-toolbar #consultAssign:disabled { color: #a6b1c0; border-color: #dde5ef; background: #f5f7fa; cursor: not-allowed; }
-.smart-consult-table.assignment-mode { min-width: 2220px; }
+.smart-consult-table.assignment-mode { min-width: 2370px; }
 .smart-consult-table .consult-select-column { text-align: center; }
 .smart-consult-table .consult-select-column input[type=checkbox] { width: 14px; height: 14px; margin: 0; cursor: pointer; accent-color: #287cf3; }
 .smart-consult-table .consult-select-column input[type=checkbox]:disabled { cursor: not-allowed; }
-.smart-consult-table.assignment-mode th:nth-child(1) { width: 44px; }
-.smart-consult-table.assignment-mode th:nth-child(2) { width: 15%; }
-.smart-consult-table.assignment-mode th:nth-child(3) { width: 10%; }
-.smart-consult-table.assignment-mode th:nth-child(4) { width: 12%; }
-.smart-consult-table.assignment-mode th:nth-child(5) { width: 6%; }
-.smart-consult-table.assignment-mode th:nth-child(6) { width: 8%; }
-.smart-consult-table.assignment-mode th:nth-child(7) { width: 6%; }
-.smart-consult-table.assignment-mode th:nth-child(8) { width: 9%; }
-.smart-consult-table.assignment-mode th:nth-child(9) { width: 7%; }
-.smart-consult-table.assignment-mode th:nth-child(10) { width: 8%; }
-.smart-consult-table.assignment-mode th:nth-child(11) { width: 9%; }
-.smart-consult-table.assignment-mode th:nth-child(12) { width: 7%; }
-.smart-consult-table.assignment-mode th:nth-child(13) { width: 14%; }
 .smart-consult-assign-modal { width: min(520px, calc(100vw - 32px)); }
 .smart-consult-assign-summary { padding: 10px 12px; border: 1px solid #dce9fb; border-radius: 5px; background: #f4f9ff; color: #3f618c; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
 .smart-consult-assign-modal .smart-consult-associate-orders { max-height: 260px; }

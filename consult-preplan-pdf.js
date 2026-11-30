@@ -1,4 +1,4 @@
-/* 售前咨单预排课表：无外部依赖的离线 PDF 导出。 */
+/* 排课方案与教师可排课时段的离线 PDF 导出。 */
 (function () {
   'use strict';
   const WIDTH = 1190;
@@ -8,6 +8,8 @@
   const BLUE = '#103c65';
   const RULE = '#8fa2bd';
   const CJK = '"Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif';
+  const AVAILABILITY_TITLE = '教师可排课时段';
+  const SLOT_ROW_HEIGHT = 27;
 
   function utcDate(value) {
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
@@ -62,7 +64,7 @@
       roundedRect(ctx, -52 + col * 38, -12 + row * 32, 20, 18, 4, '#2b74dc');
     ctx.restore();
   }
-  function drawHeader(ctx, summaries) {
+  function drawHeader(ctx, summaries, {title = '排课方案', details = []} = {}) {
     const wash = ctx.createLinearGradient(0, 0, WIDTH, 290);
     wash.addColorStop(0, '#f1fbff'); wash.addColorStop(.55, '#ffffff'); wash.addColorStop(1, '#f8fcff');
     ctx.fillStyle = wash; ctx.fillRect(0, 0, WIDTH, 275);
@@ -73,7 +75,12 @@
     }
     drawLogo(ctx); drawCalendar(ctx);
     ctx.fillStyle = '#0a0a0a'; setFont(ctx, 36, 700);
-    const title = '预排课程表'; ctx.fillText(title, (WIDTH - ctx.measureText(title).width) / 2, 226);
+    ctx.fillText(title, (WIDTH - ctx.measureText(title).width) / 2, 226);
+    if (details.length) {
+      ctx.fillStyle = '#555555'; setFont(ctx, 17);
+      details.forEach((detail,index) => ctx.fillText(detail, LEFT, 307 + index * 31, RIGHT - LEFT));
+      return Math.max(378, 302 + details.length * 31);
+    }
     const rowCount = Math.ceil(summaries.length / 2);
     setFont(ctx, 16);
     for (let index = 0; index < summaries.length; index++) {
@@ -94,9 +101,9 @@
     }
     return Math.max(378, 326 + rowCount * 34);
   }
-  function drawFooter(ctx, pageNumber) {
+  function drawFooter(ctx, pageNumber, showNote) {
     ctx.fillStyle = '#444444'; setFont(ctx, 16);
-    ctx.fillText('提示文案：', LEFT, 1628);
+    if (showNote) ctx.fillText('提示文案：', LEFT, 1628);
     const page = `第 ${pageNumber} 页`;
     ctx.fillText(page, RIGHT - ctx.measureText(page).width, 1628);
   }
@@ -107,9 +114,10 @@
   function cardHeight(ctx, lesson, cellWidth) {
     return 25 + lessonLines(ctx, lesson, cellWidth).length * 19 + 21 + 10;
   }
-  function weekHeight(ctx, days) {
+  function weekHeight(ctx, week) {
+    if (week.times) return Math.max(410, 88 + week.times.length * SLOT_ROW_HEIGHT);
     const cellWidth = (RIGHT - LEFT) / 7;
-    const max = Math.max(...days.map(day => day.reduce((height, lesson) => height + cardHeight(ctx, lesson, cellWidth), 0)));
+    const max = Math.max(...week.days.map(day => day.reduce((height, lesson) => height + cardHeight(ctx, lesson, cellWidth), 0)));
     return Math.max(410, 75 + max + 12);
   }
   function drawWeek(ctx, week, y, height) {
@@ -127,7 +135,19 @@
       const x = LEFT + day * cw;
       ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y + 41, cw, height - 41);
       ctx.fillStyle = '#303030'; setFont(ctx, 16);
-      ctx.fillText(dateText(addDays(week.start, day)), x + 10, y + 65);
+      const date = week.dates ? week.dates[day] : dateText(addDays(week.start, day));
+      if (date) ctx.fillText(date, x + 10, y + 65);
+      if (week.times) {
+        week.times.forEach((time,index) => {
+          if (!week.days[day].includes(time)) return;
+          const top = y + 78 + index * SLOT_ROW_HEIGHT;
+          roundedRect(ctx, x + 8, top, cw - 16, 22, 3, '#eefde3');
+          roundedRect(ctx, x + 13, top + 6, 4, 10, 2, '#416cff');
+          ctx.fillStyle = '#222222'; setFont(ctx, 14);
+          ctx.fillText(time, x + 22, top + 16, cw - 32);
+        });
+        continue;
+      }
       let cardY = y + 74;
       for (const lesson of week.days[day]) {
         const h = cardHeight(ctx, lesson, cw);
@@ -159,7 +179,8 @@
           date: match[1], time: match[2].replace('—', '-'),
           course: row.cells[2]?.textContent.trim() || '课程',
           teacher: row.cells[3]?.textContent.trim() || '待选老师',
-          courseIndex: Number(row.dataset.courseIndex)
+          courseIndex: Number(row.dataset.courseIndex),
+          durationHours: Number(row.dataset.durationHours) || 0
         } : null;
       }).filter(Boolean).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   }
@@ -184,22 +205,22 @@
     canvas.width = WIDTH; canvas.height = HEIGHT;
     return canvas;
   }
-  function renderPages(summaries, weeks) {
+  function renderPages(summaries, weeks, options = {}) {
     const pages = [];
     let weekIndex = 0;
     while (weekIndex < weeks.length) {
       const canvas = makeCanvas();
       const ctx = canvas.getContext('2d', {alpha: false});
       ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, WIDTH, HEIGHT);
-      let y = drawHeader(ctx, summaries);
+      let y = drawHeader(ctx, summaries, options);
       let drawn = 0;
       while (weekIndex < weeks.length && drawn < 2) {
-        const height = weekHeight(ctx, weeks[weekIndex].days);
+        const height = weekHeight(ctx, weeks[weekIndex]);
         if (drawn && y + height > 1540) break;
         drawWeek(ctx, weeks[weekIndex], y, Math.min(height, 1540 - y));
         y += height + 40; weekIndex++; drawn++;
       }
-      drawFooter(ctx, pages.length + 1);
+      drawFooter(ctx, pages.length + 1, !options.details?.length);
       pages.push(canvas.toDataURL('image/jpeg', .9).split(',')[1]);
     }
     return pages;
@@ -242,23 +263,45 @@
   }
   function formatHours(value) { return String(Number(value || 0)).replace(/\.0+$/, ''); }
 
+  function downloadPages(summaries, weeks, filename, options) {
+    const blob = pdfFromJpegs(renderPages(summaries, weeks, options));
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url; link.download = filename;
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
   window.ConsultPreplanPdf = {
     export({table, selectedCourses, courses, filename}) {
       const lessons = readLessons(table, selectedCourses);
       if (!lessons.length) return false;
-      const counts = new Map();
-      for (const lesson of lessons) counts.set(lesson.courseIndex, (counts.get(lesson.courseIndex) || 0) + 1);
-      const summaries = [...selectedCourses].filter(index => counts.has(index)).map(index => ({
+      const totals = new Map();
+      for (const {courseIndex,durationHours} of lessons) {
+        const total = totals.get(courseIndex) || {count:0,hours:0};
+        totals.set(courseIndex, {count:total.count + 1,hours:total.hours + durationHours});
+      }
+      const summaries = [...selectedCourses].filter(index => totals.has(index)).map(index => ({
         name: courses[index]?.name || '课程',
-        count: counts.get(index),
-        hours: formatHours(courses[index]?.hours)
+        count: totals.get(index).count,
+        hours: formatHours(totals.get(index).hours || courses[index]?.hours)
       }));
-      const blob = pdfFromJpegs(renderPages(summaries, groupWeeks(lessons)));
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url; link.download = filename || '预排课程表.pdf';
-      document.body.append(link); link.click(); link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      downloadPages(summaries, groupWeeks(lessons), filename || '排课方案.pdf');
+      return true;
+    },
+    exportAvailability({weekRows, teacher, course, statisticalTime}) {
+      if (!weekRows.some(week => week.some(cell => cell?.times.length))) return false;
+      const weeks = weekRows.flatMap(week => {
+        const dates = Array.from({length: 7}, (_, day) => week[day]?.date);
+        const days = Array.from({length: 7}, (_, day) => week[day]?.times || []);
+        const times = [...new Set(days.flat())].sort();
+        // Keep every time row within the printable area when a week has many custom slots.
+        const rowsPerWeek = 32;
+        return Array.from({length: Math.max(1, Math.ceil(times.length / rowsPerWeek))}, (_, index) =>
+          ({dates, days, times: times.slice(index * rowsPerWeek, (index + 1) * rowsPerWeek)}));
+      });
+      const details = [`教师：${teacher}    课程：${course}`, `老师可排课时段统计时间：${statisticalTime}`];
+      downloadPages([], weeks, AVAILABILITY_TITLE + '.pdf', {title: AVAILABILITY_TITLE, details});
       return true;
     }
   };

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>钉钉工作台｜智慧排课原型</title><link rel="stylesheet" href="prototype-docs.css?v=20261116-tabs"><link rel="stylesheet" href="dingtalk-workspace.css?v=20261116-mobile"><script src="dingtalk-workspace.js?v=20261116-mobile" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>钉钉工作台｜智慧排课原型</title><link rel="stylesheet" href="prototype-docs.css?v=20261116-tabs&amp;rev=99994f06251f"><link rel="stylesheet" href="dingtalk-workspace.css?v=ding-approval-detail&amp;rev=725e38f61109"><script src="scheduling-approvals.js?v=1&amp;rev=4b0a54a421a8" defer></script><script src="dingtalk-workspace.js?v=ding-availability-list&amp;rev=9c1db47a8e73" defer></script></head>
 <body class="prototype-doc-page">
 <header class="prototype-doc-topbar"><nav aria-label="原型导航"><a href="index.html">销售工作台</a><a href="教务端/index.html">教务工作台</a><a href="homeroom-workspace.html">班主任工作台</a><a href="teaching-workspace.html">教学工作台</a><a class="active" aria-current="page" href="dingtalk-workspace.html">钉钉工作台</a><a href="wecom-sidebar.html">企微侧边栏</a><a href="business-flow.html">业务流程</a><a href="scheduling-algorithm.html">排课算法</a></nav></header>
 <main class="ding-canvas"><div class="ding-mobile" aria-label="钉钉移动端工作台原型">
@@ -16,7 +16,9 @@
 <section class="ding-screen ding-approval-screen" id="ding-approval" aria-label="排课审批" hidden>
 <div class="ding-appbar"><button class="ding-round" id="ding-back" type="button" aria-label="返回工作台"><span class="ding-chevron-left"></span></button><h1>排课审批</h1><button class="ding-round ding-more" type="button" aria-label="更多">···</button></div>
 <div class="ding-filter"><button class="ding-filter-select" type="button">课程项 <span>⌄</span></button><label class="ding-search"><span>⌕</span><input id="ding-query" type="search" placeholder="请输入关键词" aria-label="搜索关键词"></label><button class="ding-search-button" id="ding-search-button" type="button">搜索</button></div>
-<div class="ding-status-tabs" role="tablist" aria-label="审批状态"><button class="active" type="button" data-status="pending" role="tab" aria-selected="true">待审批 <em id="ding-pending-count">2</em></button><button type="button" data-status="approved" role="tab" aria-selected="false">审核通过</button><button type="button" data-status="rejected" role="tab" aria-selected="false">审核驳回</button></div>
-<div class="ding-approval-body"><div class="ding-category"><button class="active" type="button">全部</button><span>审批分类及字段待补充</span></div><div id="ding-card-list" class="ding-card-list"></div></div>
+<div class="ding-status-tabs" role="tablist" aria-label="审批状态"><button class="active" type="button" data-status="pending" role="tab" aria-selected="true">待审批 <em id="ding-pending-count">0</em></button><button type="button" data-status="approved" role="tab" aria-selected="false">审核通过</button><button type="button" data-status="rejected" role="tab" aria-selected="false">审核驳回</button></div>
+<div class="ding-approval-body"><div id="ding-card-list" class="ding-card-list"></div></div>
+</section><section id="ding-approval-detail" class="ding-screen" aria-label="审批详情" hidden>
+<iframe id="ding-approval-frame" title="排课审批详情"></iframe>
 </section></div></main></body>
 </html>

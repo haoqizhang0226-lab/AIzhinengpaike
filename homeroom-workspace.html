@@ -4,14 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>班主任工作台｜智慧排课原型</title>
-  <link rel="stylesheet" href="prototype-docs.css?v=20261116-tabs">
-  <link rel="stylesheet" href="homeroom-workspace.css?v=20261125-batch-operations">
-  <link rel="stylesheet" href="order-list-mode.css?v=20261124-homeroom-form">
-  <script src="course-catalog.js?v=20261124-renewal" defer></script>
-  <script src="student-slot-locks.js" defer></script>
-  <script src="homeroom-workspace.js?v=20261125-student-slot-locks" defer></script>
-  <script src="homeroom-renewal-form.js?v=20261124-renewal" defer></script>
-  <script src="homeroom-scheduling.js?v=20261124-renewal" defer></script>
+  <script>if(new URLSearchParams(location.search).has('embed-wecom-renewal'))document.documentElement.classList.add('embedded-wecom-renewal');</script>
+  <link rel="stylesheet" href="prototype-docs.css?v=20261116-tabs&amp;rev=99994f06251f">
+  <link rel="stylesheet" href="homeroom-workspace.css?v=order-requirements-status&amp;rev=a6f3f11a17e6">
+  <link rel="stylesheet" href="scheduling-drawers.css?v=order-requirements-status&amp;rev=eefac0bc917e">
+  <link rel="stylesheet" href="order-list-mode.css?v=20261124-homeroom-form&amp;rev=256336b88392">
+  <link rel="stylesheet" href="wecom-mobile.css?v=consult-dual-preview&amp;rev=7a57f6a3f76d">
+  <script src="course-catalog.js?v=20261124-renewal&amp;rev=2f438699904f" defer></script>
+  <script src="student-slot-locks.js?rev=a7511d0c6595" defer></script>
+  <script src="homeroom-workspace.js?v=20261127-workspace-width&amp;rev=dcba9f5c79b0" defer></script>
+  <script src="homeroom-renewal-form.js?v=20261124-renewal&amp;rev=c271b674d5f4" defer></script>
+  <script src="order-analysis-summary.js?v=order-requirements-status&amp;rev=0eadb613d836" defer></script>
+  <script src="homeroom-scheduling.js?v=ai-draft-resume&amp;rev=17bab75ffdf4" defer></script>
 </head>
 <body class="prototype-doc-page homeroom-page">
   <header class="prototype-doc-topbar"><nav aria-label="原型导航"><a href="index.html">销售工作台</a><a href="教务端/index.html">教务工作台</a><a class="active" aria-current="page" href="homeroom-workspace.html">班主任工作台</a><a href="teaching-workspace.html">教学工作台</a><a href="dingtalk-workspace.html">钉钉工作台</a><a href="wecom-sidebar.html">企微侧边栏</a><a href="business-flow.html">业务流程</a><a href="scheduling-algorithm.html">排课算法</a></nav></header>

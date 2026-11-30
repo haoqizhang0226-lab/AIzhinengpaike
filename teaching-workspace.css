@@ -35,7 +35,17 @@ body.teaching-page{margin:0;color:#25354a;background:#f8f9fb;font:12px/1.5 "Micr
 .teaching-approval-dialog header button{border:0;background:none;color:#929eae;font-size:24px;cursor:pointer}
 .teaching-approval-dialog-body{flex:1;overflow:auto;padding:20px 18px}
 .teaching-approval-record{margin-bottom:20px;color:#4a5870}
-.teaching-approval-detail-placeholder{display:grid;place-items:center;min-height:225px;border:1px dashed #dbe4ef;background:#fafcff;color:#9aa9bc}
+.teaching-approval-details{margin-bottom:16px;padding:15px;border:1px solid #e1e8f0;border-radius:6px;background:#fff}
+.teaching-approval-details h3{margin:0 0 12px;color:#25354a;font-size:14px}
+.teaching-approval-details dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0}
+.teaching-approval-details dl>div{min-width:0;padding:9px 11px;border-radius:4px;background:#f5f8fc}
+.teaching-approval-details dl>div.full{grid-column:1/-1}
+.teaching-approval-details dt{margin-bottom:4px;color:#5d6d83}
+.teaching-approval-details dd{margin:0;color:#24354b;white-space:pre-wrap;overflow-wrap:anywhere}
+.teaching-approval-teacher-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.teaching-approval-teacher-options button{min-height:34px;padding:5px 11px;border:1px solid #dbe4f0;border-radius:5px;background:#fff;color:#36516f;cursor:pointer}
+.teaching-approval-teacher-options button[aria-pressed=true]{border-color:#5392e8;background:#ebf4ff;color:#1559ac;font-weight:600}
+@media(max-width:560px){.teaching-approval-details dl{grid-template-columns:1fr}}
 .teaching-approval-dialog footer{display:flex;align-items:center;justify-content:flex-end;gap:9px;height:48px;flex:none;padding:0 18px;border-top:1px solid #e6eaf0}
 .teaching-approval-dialog footer button{min-width:54px}
 .teaching-reject{height:30px;padding:0 13px;border:1px solid #d7e0ec;border-radius:3px;background:#fff;color:#69778e;font:12px "Microsoft YaHei",Arial,sans-serif;cursor:pointer}
@@ -60,7 +70,13 @@ body.teaching-page{margin:0;color:#25354a;background:#f8f9fb;font:12px/1.5 "Micr
 .teaching-approval-reject{color:#e05762}
 .teaching-approval-empty{height:120px!important;color:#9aa9bc}
 .teaching-approval-dialog footer[hidden]{display:none}
-.teaching-approval-detail-placeholder[hidden],.teaching-approval-schedule[hidden],.teaching-approval-outcome[hidden],.teaching-approval-reject-form[hidden],.teaching-approval-dialog footer button[hidden]{display:none}
+.teaching-approval-embedded :is(.prototype-doc-topbar,.teaching-shell,.teaching-approval-backdrop){display:none}
+.teaching-approval-embedded .teaching-approval-dialog{inset:0;width:100%;height:100dvh;min-height:0;max-height:none;border-radius:0;transform:none;box-shadow:none}
+.teaching-approval-embedded #teachingApprovalSlots{display:grid;gap:5px;color:#5d6d83}
+.teaching-approval-embedded #teachingApprovalSlots>div{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;padding:6px 9px;background:#f7f9fc}
+.teaching-approval-embedded #teachingApprovalSlots time{min-width:140px;color:#293f57}
+.teaching-approval-embedded #teachingApprovalSlots span{padding:2px 8px;border-radius:4px;background:#eaf7e8;color:#286235;font-variant-numeric:tabular-nums;white-space:nowrap}
+.teaching-approval-details[hidden],.teaching-approval-schedule[hidden],.teaching-approval-outcome[hidden],.teaching-approval-reject-form[hidden],.teaching-approval-dialog footer button[hidden]{display:none}
 .teaching-approval-schedule-title{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
 .teaching-approval-schedule-title h3{margin:0;color:#25354a;font-size:14px}
 .teaching-approval-schedule-title span{color:#5d6d83}
