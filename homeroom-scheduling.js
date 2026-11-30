@@ -170,7 +170,7 @@
     frame.title = '新增1V1排课单';
     const params = new URLSearchParams({'embed-homeroom-order':'1',v:'ai-draft-resume',dedicated:String(dedicated)});
     if(draftId)params.set('resume-order-draft',draftId);
-    frame.src = 'sales.html?'+params;
+    frame.src = 'index.html?'+params;
     createDialog.replaceChildren(frame);
     createDialog.showModal();
   }

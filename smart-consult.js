@@ -815,7 +815,9 @@
     const levelsByGroup=new Map(consultCourseGroups(item.courses).map(group=>[consultCourseGroupKey(group),group.teacherLevels]));
     const transferReason=educatorMode&&item.transferredToEducator
       ? item.transferRequirement?.trim()||item.transferReason?.trim() : '';
-    return {id:item.id,consultId:item.id,consultPreview:true,wecomMobile:wecomMode==='mobile',allowConsultTransfer:canTransferConsult(item),consultType:item.consultType||'1V1',course:courseLabel(item),matchingReview:item.matchingReview,supplements:history.supplements,
+    return {id:item.id,consultId:item.id,consultPreview:true,educatorConsultScheduling:educatorMode,consultName:planNameFor(item),
+      consultStatus:consultDisplayStatus(item),consultCustomerNo:item.customerNo,consultCustomerName:item.customerName,
+      wecomMobile:wecomMode==='mobile',allowConsultTransfer:canTransferConsult(item),consultType:item.consultType||'1V1',course:courseLabel(item),matchingReview:item.matchingReview,supplements:history.supplements,
       approvalSource:educatorMode?'教务售前咨单':'顾问售前咨单',
       applicant:educatorMode?(handlerName(item)||educatorLoginName()):starterName(item),submission:{
       student:item.customerName||'咨询客户',start:item.start,endMode:consultEndMode(item),end:item.end||'',
@@ -829,7 +831,7 @@
   }
 
   function consultPickerUrl(payload) {
-    return 'educator.html?v=approval-detail-sources#flow-order='+encodeURIComponent(JSON.stringify(payload));
+    return '教务端/index.html?v=consult-requirement-analysis#flow-order='+encodeURIComponent(JSON.stringify(payload));
   }
 
   function openConsultTeachers(item,{replaceAdvisorTeachers=false,processAssignedConsult=false}={}) {
