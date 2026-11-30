@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>排课要求智能分析｜逐条补充 Demo</title>
-  <link rel="stylesheet" href="workspace-tabs.css?v=20261110g&amp;rev=d2a78036e386">
-  <link rel="stylesheet" href="prototype-notes.css?v=20261116-full-tabs&amp;rev=e00d38cb1347">
-  <link rel="stylesheet" href="ai-precheck-issues-demo.css?v=20261115c&amp;rev=7ff28a3cc83a">
+  <link rel="stylesheet" href="workspace-tabs.css?v=20261110g">
+  <link rel="stylesheet" href="prototype-notes.css?v=20261116-full-tabs">
+  <link rel="stylesheet" href="ai-precheck-issues-demo.css?v=20261115c">
 </head>
 <body class="sales-workspace prototype-nav-active">
   <nav class="prototype-global-nav" aria-label="工作台切换"><div class="workspace-tabs">
-    <a class="workspace-tab active" href="index.html" aria-current="page">销售工作台</a>
-    <a class="workspace-tab" href="educator.html">教务工作台</a>
+    <a class="workspace-tab active" href="sales.html" aria-current="page">销售工作台</a>
+    <a class="workspace-tab" href="教务端/index.html">教务工作台</a>
     <a class="workspace-tab" href="homeroom-workspace.html">班主任工作台</a><a class="workspace-tab" href="teaching-workspace.html">教学工作台</a>
     <a class="workspace-tab" href="dingtalk-workspace.html">钉钉工作台</a>
     <a class="workspace-tab" href="wecom-sidebar.html">企微侧边栏</a>
@@ -21,7 +21,7 @@
   <aside class="demo-behind" aria-hidden="true"><div class="demo-brand">Ⓐ <span>VISION ACADEMY<small>惟 寻 国 际 教 育</small></span></div><div class="demo-menu">销售首页</div><div class="demo-menu">客户资源</div><div class="demo-menu selected">我的排课</div><div class="demo-menu">售前咨单</div></aside>
   <div class="demo-shade" aria-hidden="true"></div>
   <main id="aiPrecheckIssuesDemoPage" class="ai-demo-drawer" aria-label="排课单 AI 提示 Demo">
-    <header class="ai-demo-header"><a href="index.html" aria-label="关闭并返回销售工作台" class="ai-demo-close">×</a><h1>排课要求智能分析</h1><span class="ai-demo-header-tag">排课单暂未发起</span></header>
+    <header class="ai-demo-header"><a href="sales.html" aria-label="关闭并返回销售工作台" class="ai-demo-close">×</a><h1>排课要求智能分析</h1><span class="ai-demo-header-tag">排课单暂未发起</span></header>
     <div class="ai-demo-columns">
       <section class="ai-demo-form-column" aria-label="只读排课单信息">
         <div class="ai-demo-form-intro"><div><strong>排课单信息</strong><p>左侧展示本次提交的排课单内容。请在右侧处理 AI 提示的问题。</p></div><button type="button" id="viewOriginal">查看原始提交版本</button></div>
@@ -69,9 +69,9 @@
         </div>
       </aside>
     </div>
-    <footer class="ai-demo-footer"><span id="actionHint" role="status">请处理右侧全部 4 个问题。</span><a href="index.html">取消</a><button type="button" id="retrySubmit">重新分析并发起排课单</button></footer>
+    <footer class="ai-demo-footer"><span id="actionHint" role="status">请处理右侧全部 4 个问题。</span><a href="sales.html">取消</a><button type="button" id="retrySubmit">重新分析并发起排课单</button></footer>
   </main>
   <dialog id="demoDialog" class="ai-demo-dialog"><header><strong id="demoDialogTitle"></strong><button type="button" id="closeDemoDialog" aria-label="关闭">×</button></header><div id="demoDialogBody"></div><footer><button type="button" id="dialogDone">关闭</button></footer></dialog>
-  <script src="ai-precheck-issues-demo.js?v=20261116a&amp;rev=2324eddcca27"></script>
+  <script src="ai-precheck-issues-demo.js?v=20261116a"></script>
 </body>
 </html>

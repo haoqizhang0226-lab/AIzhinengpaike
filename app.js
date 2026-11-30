@@ -346,7 +346,7 @@ $('orderConsultModalFooter').addEventListener('click',event=>{
 });
 window.addEventListener('sales-consult-ready',()=>{const order=allOrders.find(item=>item.id===state.currentOrderId);if(order)renderOrderConsultCard(order)});
 function educatorWorkspaceHref(order){
-  return order?.submission?`educator.html?v=20261110g#flow-order=${encodeURIComponent(JSON.stringify(order))}`:'educator.html?v=20261110g';
+  return order?.submission?`教务端/index.html?v=20261110g#flow-order=${encodeURIComponent(JSON.stringify(order))}`:'教务端/index.html?v=20261110g';
 }
 $('educatorWorkspaceTab').onclick=event=>{
   const order=allOrders.find(item=>item.id===state.currentOrderId&&item.submission);
@@ -476,7 +476,7 @@ function openHomeroomSupplement(submission){
   const frame=document.createElement('iframe');
   frame.title='补充排课要求';
   const order={id:Date.now(),submission,course:courseNameForSubmission(submission),source:'homeroom'};
-  frame.src=`educator.html?embed-homeroom-supplement=1#flow-order=${encodeURIComponent(JSON.stringify(order))}`;
+  frame.src=`教务端/index.html?embed-homeroom-supplement=1#flow-order=${encodeURIComponent(JSON.stringify(order))}`;
   drawer.append(frame);
   document.body.append(drawer);
   let created=false;
@@ -731,18 +731,31 @@ function analyzeDemoOrderStrategy(submission,supplement=''){
     frequencyMin,frequencyMax,timeRules
   }};
 }
+function precheckTeacherPreferences(reply){
+  const text=reply.split(/[。；;\n]/);
+  const preference=(pattern,options)=>{
+    const stated=text.map(line=>line.match(pattern)?.[1]?.trim()).filter(Boolean).at(-1);
+    return options.find(value=>stated?.startsWith(value));
+  };
+  const styles=[...document.querySelectorAll('#createTeacherStyles input')].map(input=>input.value);
+  const genders=[...document.querySelectorAll('input[name="createTeacherGender"]')].map(input=>input.value);
+  const style=preference(/(?:老师|教师|授课)风格\s*(?:为|是|选|[:：])?\s*(.+)/,styles);
+  const gender=preference(/(?:老师|教师)性别\s*(?:为|是|选|[:：])?\s*(.+)/,[...genders,'不限','男女都可以']);
+  return {...(style?{teacherStyles:[style]}:{}),...(gender?{teacherGender:['不限','男女都可以'].includes(gender)?'都可以':gender}:{})};
+}
 function demoPrecheckIssues(order,supplement=''){
   const issues=[];
   const extra=order.extra||{};
   const other=extra.otherRequirement||'';
+  const confirmed=precheckTeacherPreferences(supplement);
   if(order.endMode!=='SPECIFIED_DATE'&&/考前|考试前/.test(other)){
     issues.push({category:'end',text:'结课日期为“排完全部课程结束”，其他要求提出考试前完成。请指定最晚结课日期。'});
   }
-  if(/严格严肃/.test(other)&&!(extra.teacherStyles||[]).includes('严格严肃')){
-    issues.push({category:'style',text:'其他要求希望老师严格严肃，与当前老师风格不一致。请重新选择老师风格。'});
+  if(/严格严肃/.test(other)&&!(extra.teacherStyles||[]).includes('严格严肃')&&!confirmed.teacherStyles){
+    issues.push({category:'style',text:'其他要求与老师风格不一致。请在补充说明中确认，例如「老师风格：严格严肃」。'});
   }
-  if(/男女都可以|性别不限/.test(other)&&extra.teacherGender!=='都可以'){
-    issues.push({category:'gender',text:'其他要求写明老师男女都可以，与当前老师性别选择不一致。请重新选择老师性别。'});
+  if(/男女都可以|性别不限/.test(other)&&extra.teacherGender!=='都可以'&&!confirmed.teacherGender){
+    issues.push({category:'gender',text:'其他要求与老师性别不一致。请在补充说明中确认，例如「老师性别：不限」。'});
   }
   const requirement=String(order.requirement||'').trim();
   const unclear=!order.preciseTime&&(/测试|报错|超时|延迟返回|尽量|时间灵活/.test(requirement)||requirement.length<6);
@@ -772,43 +785,23 @@ function normalizeAiPrecheckIssues(issues){
 }
 function renderAiPrecheck(order,issues){
   const grouped=normalizeAiPrecheckIssues(issues);
-  let visibleIndex=0;
-  for(const category of ['end','style','gender','time']){
-    const items=grouped.filter(issue=>issue.category===category);
-    const section=document.querySelector(`[data-precheck-category="${category}"]`);
-    section.hidden=items.length===0;
-    if(items.length)section.querySelector('header b').textContent=String(++visibleIndex);
-    const container=document.querySelector(`[data-precheck-questions="${category}"]`);
-    container.innerHTML=items.length?`<ol>${items.map(issue=>`<li>${esc(issue.text)}</li>`).join('')}</ol>`:'';
-  }
+  $('aiPrecheckQuestions').innerHTML=grouped.length?`<ol>${grouped.map(issue=>`<li>${esc(issue.text)}</li>`).join('')}</ol>`:'';
   const submission=order.submission||{};
-  const extra=submission.extra||{};
+  $('aiPrecheckStartDate').value=submission.start||'';
   $('aiPrecheckEndMode').value=submission.endMode||'FINISH_ALL';
-  $('aiPrecheckEndDate').hidden=$('aiPrecheckEndMode').value!=='SPECIFIED_DATE';
+  syncAiPrecheckEndDate();
   $('aiPrecheckEndDate').min=submission.start||'';
   $('aiPrecheckEndDate').value=submission.end||'';
-  $('aiPrecheckTeacherStyles').innerHTML=[...document.querySelectorAll('#createTeacherStyles input')].map(input=>`<label><input type="radio" name="aiPrecheckTeacherStyle" value="${esc(input.value)}" ${(extra.teacherStyles||[]).includes(input.value)?'checked':''}>${esc(input.value)}</label>`).join('');
-  $('aiPrecheckTeacherGenders').innerHTML=[...document.querySelectorAll('input[name="createTeacherGender"]')].map(input=>`<label><input type="radio" name="aiPrecheckTeacherGender" value="${esc(input.value)}" ${extra.teacherGender===input.value?'checked':''}>${esc(input.value)}</label>`).join('');
   $('aiPrecheckReply').value=order.replyText||'';
   $('aiPrecheckReplyCount').textContent=`${$('aiPrecheckReply').value.length}/1000`;
   $('aiPrecheckReplyError').hidden=true;
   renderAiPrecheckFiles(order);
-  refreshAiPrecheckStatuses(order);
 }
-function refreshAiPrecheckStatuses(draft){
-  const original=normalizeAiPrecheckIssues(draft.precheckIssues);
-  const remaining=demoPrecheckIssues(draft.submission,draft.replyText||'');
-  const categories=['end','style','gender','time'];
-  for(const category of categories){
-    const hadIssue=original.some(issue=>issue.category===category);
-    const stillHas=remaining.some(issue=>issue.category===category);
-    const status=document.querySelector(`[data-precheck-status="${category}"]`);
-    status.hidden=hadIssue&&!stillHas&&category==='time';
-    status.textContent=!hadIssue?'无需处理':stillHas?'待处理':category==='time'?'':'已修改 · 待复检';
-    status.classList.toggle('is-resolved',hadIssue&&!stillHas);
-    status.classList.toggle('is-idle',!hadIssue);
-  }
-  $('aiPrecheckReplyError').hidden=true;
+function syncAiPrecheckEndDate(){
+  const specified=$('aiPrecheckEndMode').value==='SPECIFIED_DATE';
+  $('aiPrecheckEndDateField').hidden=!specified;
+  $('aiPrecheckEndDate').disabled=!specified;
+  $('aiPrecheckEndDate').required=specified;
 }
 function renderAiPrecheckFiles(draft){
   $('aiPrecheckReplyFileList').innerHTML=(draft.replyAttachments||[]).map((file,index)=>`<div><span>▤ ${esc(file.name)}</span><button type="button" data-remove-ai-file="${index}" aria-label="移除${esc(file.name)}">×</button></div>`).join('');
@@ -916,7 +909,7 @@ if(homeroomOrderEmbed)document.addEventListener('DOMContentLoaded',()=>{
 });
 $('aiPrecheckReply').oninput=event=>{
   const draft=pendingSubmissions.find(item=>item.id===activePrecheckOrderId);
-  if(draft){draft.replyText=event.target.value;savePendingSubmissions();refreshAiPrecheckStatuses(draft)}
+  if(draft){draft.replyText=event.target.value;savePendingSubmissions()}
   $('aiPrecheckReplyCount').textContent=`${event.target.value.length}/1000`;
   $('aiPrecheckReplyError').hidden=true;
 };
@@ -924,27 +917,21 @@ $('aiPrecheckEndMode').onchange=event=>{
   const draft=pendingSubmissions.find(item=>item.id===activePrecheckOrderId);
   if(!draft)return;
   draft.submission.endMode=event.target.value;
-  if(event.target.value!=='SPECIFIED_DATE'){draft.submission.end='';$('aiPrecheckEndDate').value=''}
-  $('aiPrecheckEndDate').hidden=event.target.value!=='SPECIFIED_DATE';
-  savePendingSubmissions();renderAiPrecheckReadOnly(draft);refreshAiPrecheckStatuses(draft);
+  syncAiPrecheckEndDate();
+  savePendingSubmissions();renderAiPrecheckReadOnly(draft);
 };
 $('aiPrecheckEndDate').oninput=event=>{
   const draft=pendingSubmissions.find(item=>item.id===activePrecheckOrderId);
   if(!draft)return;
   draft.submission.end=event.target.value;
-  savePendingSubmissions();renderAiPrecheckReadOnly(draft);refreshAiPrecheckStatuses(draft);
+  savePendingSubmissions();renderAiPrecheckReadOnly(draft);
 };
-$('aiPrecheckTeacherStyles').onchange=event=>{
+$('aiPrecheckStartDate').oninput=event=>{
   const draft=pendingSubmissions.find(item=>item.id===activePrecheckOrderId);
-  if(!draft||!event.target.matches('input[type="radio"]'))return;
-  (draft.submission.extra||={}).teacherStyles=[event.target.value];
-  savePendingSubmissions();renderAiPrecheckReadOnly(draft);refreshAiPrecheckStatuses(draft);
-};
-$('aiPrecheckTeacherGenders').onchange=event=>{
-  const draft=pendingSubmissions.find(item=>item.id===activePrecheckOrderId);
-  if(!draft||!event.target.matches('input[type="radio"]'))return;
-  (draft.submission.extra||={}).teacherGender=event.target.value;
-  savePendingSubmissions();renderAiPrecheckReadOnly(draft);refreshAiPrecheckStatuses(draft);
+  if(!draft)return;
+  draft.submission.start=event.target.value;
+  $('aiPrecheckEndDate').min=event.target.value;
+  savePendingSubmissions();renderAiPrecheckReadOnly(draft);
 };
 $('aiPrecheckReplyFiles').onchange=event=>{addAiPrecheckFiles(event.target.files);event.target.value=''};
 $('aiPrecheckUpload').ondragover=event=>{event.preventDefault();event.currentTarget.classList.add('is-dragging')};
@@ -955,6 +942,7 @@ $('aiPrecheckReplyFileList').onclick=event=>{
   if(!button)return;
   const draft=pendingSubmissions.find(item=>item.id===activePrecheckOrderId);
   if(!draft)return;
+  if(!draft.submission.start){$('aiPrecheckStartDate').focus();toast('请选择开课日期');return;}
   draft.replyAttachments.splice(Number(button.dataset.removeAiFile),1);
   renderAiPrecheckFiles(draft);
   savePendingSubmissions();
@@ -965,14 +953,8 @@ $('submitAiPrecheckReply').onclick=()=>{
   if(draft.submission.endMode==='SPECIFIED_DATE'&&(!draft.submission.end||draft.submission.end<draft.submission.start)){
     $('aiPrecheckEndDate').focus();toast('请选择不早于开课日期的结课日期');return;
   }
-  if(!draft.submission.extra?.teacherStyles?.length){toast('请选择老师风格');return}
-  if(!draft.submission.extra?.teacherGender){toast('请选择老师性别');return}
   const text=$('aiPrecheckReply').value.trim();
   const attachments=(draft.replyAttachments||[]).map(file=>file.name);
-  if(text||attachments.length)(draft.supplements||=[]).push({time:currentTimestamp(),text,attachments});
-  draft.replyText='';
-  draft.replyAttachments=[];
-  savePendingSubmissions();
   openAiPrecheckLoading(draft);
   setTimeout(()=>{
     if(!pendingSubmissions.includes(draft))return;
@@ -986,7 +968,10 @@ $('submitAiPrecheckReply').onclick=()=>{
       $('aiPrecheckReplyError').hidden=false;
       return;
     }
-    createDemoOrder(draft.submission,draft.supplements||[],normalizeAiPrecheckIssues(draft.precheckIssues).map(issue=>issue.text),draft.originalSubmission||null,strategy);
+    const preferences=precheckTeacherPreferences(text);
+    const submission={...draft.submission,end:draft.submission.endMode==='SPECIFIED_DATE'?draft.submission.end:'',extra:{...draft.submission.extra,...preferences}};
+    if(text||attachments.length)(draft.supplements||=[]).push({time:currentTimestamp(),text,attachments});
+    createDemoOrder(submission,draft.supplements||[],normalizeAiPrecheckIssues(draft.precheckIssues).map(issue=>issue.text),draft.originalSubmission||null,strategy);
     pendingSubmissions=pendingSubmissions.filter(item=>item!==draft);
     savePendingSubmissions();
     if(activeFormDraftId===draft.id){closeCreateOrder();activeFormDraftId=null}

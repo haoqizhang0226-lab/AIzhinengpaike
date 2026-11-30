@@ -318,17 +318,21 @@
     state.groups.push({ id: nextGroupId(), name, courseIds: [...state.creatingCourseIds], entries: [] });
     persist(); closeModal(); render(); toast('规则已创建，可按授课模式新增小规则');
   }
+  function setDrawerVisibility(open) {
+    $('#drawerBackdrop').hidden = !open;
+    if (window.parent !== window) window.parent?.postMessage({ kind: 'SCHEDULING_DRAWER', open }, location.origin);
+  }
   function openGroupEditor(group) {
     state.editing = { type: 'group', groupId: group.id, draft: clone(group), original: JSON.stringify(group), picker: initialPicker(group.courseIds) };
     state.attemptedSave = false;
-    $('#drawerBackdrop').hidden = false;
+    setDrawerVisibility(true);
     renderEditor();
   }
   function openEntryEditor(group, rule = null, mode = null) {
     const draft = rule ? clone(rule) : entry(nextEntryId(), mode, [], []);
     state.editing = { type: 'entry', groupId: group.id, isNew: !rule, draft, original: JSON.stringify(draft), campusOpen: false, openTeacherTree: null, treeExpanded: defaultTreeExpanded() };
     state.attemptedSave = false;
-    $('#drawerBackdrop').hidden = false;
+    setDrawerVisibility(true);
     renderEditor();
   }
   function closeEditor(force = false) {
@@ -337,7 +341,7 @@
       return;
     }
     state.editing = null;
-    $('#drawerBackdrop').hidden = true;
+    setDrawerVisibility(false);
   }
   function entryGroupDraft() {
     const group = clone(state.groups.find(item => item.id === state.editing.groupId));
