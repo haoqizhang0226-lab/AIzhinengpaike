@@ -829,7 +829,7 @@
   }
 
   function consultPickerUrl(payload) {
-    return '教务端/index.html?v=approval-detail-sources#flow-order='+encodeURIComponent(JSON.stringify(payload));
+    return 'educator.html?v=approval-detail-sources#flow-order='+encodeURIComponent(JSON.stringify(payload));
   }
 
   function openConsultTeachers(item,{replaceAdvisorTeachers=false,processAssignedConsult=false}={}) {
