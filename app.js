@@ -4261,10 +4261,10 @@
     event.preventDefault();
     const childId=String(flowOrder.id).match(/^(\d+):package:(\d+)$/);
     if(packageAssignment.isChild(flowOrder)&&childId){
-      location.href=`../sales.html?order=${childId[1]}&package=${childId[2]}`;
+      location.href=`../index.html?order=${childId[1]}&package=${childId[2]}`;
       return;
     }
-    location.href=`../sales.html?v=20261110g&order=${flowOrder.id}#flow-return=${encodeURIComponent(JSON.stringify(flowOrder))}`;
+    location.href=`../index.html?v=20261110g&order=${flowOrder.id}#flow-return=${encodeURIComponent(JSON.stringify(flowOrder))}`;
   });
   if(educatorTeacherFlow&&location.hash.startsWith('#flow-order='))loadEducatorStrategy();
   if(consultTeacherDetail){
