@@ -33,14 +33,15 @@
 @media(max-width:880px){.wizard[data-step="3"] .teacher-direct-toolbar{align-items:flex-start;flex-direction:column}.wizard[data-step="3"] .teacher-direct-course-actions{width:100%;justify-content:flex-end}.wizard[data-step="3"] .content-card-header{flex-wrap:wrap}}
 .wizard-header-actions { display: contents; }
 .educator-teacher-flow:is([data-step="2"],[data-step="3"]) .wizard-header .strategy-timezone-pill { order: 0; margin: 0; }
-.educator-teacher-flow:is([data-step="2"],[data-step="3"]) .wizard-header-actions { order: 1; display: flex; gap: 8px; align-items: center; margin-left: auto; }
-.educator-teacher-flow:is([data-step="2"],[data-step="3"]) .wizard-header-actions :is(#viewTeacherStrategy,#viewFlowRequirements) {
+:is(.wizard[data-step="3"],.educator-teacher-flow[data-step="2"]) .wizard-header-actions { order: 1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-left: auto; }
+:is(.wizard[data-step="3"],.educator-teacher-flow[data-step="2"]) .wizard-header-actions :is(#viewTeacherStrategy,#viewFlowRequirements,#viewTeacherRequirements) {
   order: 0; min-height: 32px; margin: 0; padding: 0 12px; border: 1px solid #c8d9f5; border-radius: 5px; background: #f5f9ff; color: #2d65b5; font-size: 12px; font-weight: 700; white-space: nowrap;
 }
 .educator-method-card .content-card-header { flex-wrap: wrap; gap: 10px 24px; }
 .educator-method-card .educator-method-switch { flex: none; margin-inline-start: auto; }
-@media (max-width: 620px) {
-  #modalBackdrop.flow-drawer-backdrop .educator-teacher-flow:is([data-step="2"],[data-step="3"]) .wizard-header { height: auto; min-height: 60px; flex-wrap: wrap; padding-block: 10px; row-gap: 8px; }
+@media (max-width: 700px) {
+  #modalBackdrop.flow-drawer-backdrop :is(.wizard[data-step="3"],.educator-teacher-flow[data-step="2"]) .wizard-header { height: auto; min-height: 60px; flex-wrap: wrap; padding-block: 10px; row-gap: 8px; }
+  .wizard[data-step="3"] .wizard-header-actions { margin-left: 0; width: 100%; }
 }
 .educator-method-switch { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid #e5e1f7; border-radius: 7px; background: #f4f1ff; }
 .educator-method-switch button { min-height: 30px; padding: 4px 11px; border: 0; border-radius: 5px; background: transparent; color: #51486f; white-space: nowrap; }

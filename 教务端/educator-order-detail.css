@@ -6,10 +6,12 @@
 #orderPage .educator-detail-crumb i{height:18px;border-left:1px solid #d7dce4}
 #orderPage .educator-detail-crumb strong{font-weight:500}
 #orderPage .legacy-layout{grid-template-columns:210px minmax(0,1fr);gap:20px;margin-top:2px;align-items:stretch}
-#orderPage .legacy-left-column{display:block}
+#orderPage .legacy-left-column{display:flex;flex-direction:column;gap:14px}
 #orderPage .legacy-card{border:0;border-radius:0;background:#fff;min-width:0}
-#orderPage .legacy-card-title{min-height:54px;padding:0 20px;border-bottom:1px solid #f0f1f3;color:#232323;font-size:16px;font-weight:600}
-#orderPage .educator-detail-side{height:100%;min-height:calc(100vh - 175px)}
+#orderPage .legacy-card-title{min-height:54px;margin:0;padding:0 20px;border-bottom:1px solid #f0f1f3;color:#232323;font-size:16px;font-weight:600}
+#orderPage .educator-combined-order{margin:16px 10px 0;padding:12px 10px;background:#f5f7fb;border:1px solid #e4eaf2;border-radius:3px}
+#orderPage .educator-combined-order small{display:block;margin-bottom:5px;color:#687487;font-size:12px}
+#orderPage .educator-combined-order strong{display:block;font-weight:500;line-height:1.6;overflow-wrap:anywhere}
 #orderPage .educator-detail-classes{display:grid;gap:10px;padding:20px 10px 0}
 #orderPage .educator-detail-class{display:grid;gap:28px;padding:12px 10px;background:#f0f6ff;border-radius:3px}
 #orderPage .educator-detail-class div,#orderPage .educator-detail-student div{min-width:0}
@@ -17,12 +19,21 @@
 #orderPage .educator-detail-class strong,#orderPage .educator-detail-student strong{display:block;color:#333;font-size:13px;font-weight:500;line-height:1.65;overflow-wrap:anywhere}
 #orderPage .educator-detail-student{display:grid;gap:26px;padding:10px 20px 26px}
 #orderPage .educator-consult-card[hidden]{display:none!important}
-#orderPage .educator-detail-main{min-height:calc(100vh - 175px);padding-bottom:12px}
-#orderPage .legacy-status-grid{display:grid;grid-template-columns:repeat(3,minmax(110px,160px));gap:0;padding:34px 20px 24px}
-#orderPage .legacy-status-grid label{margin-bottom:8px;color:#878787;font-size:12px;font-weight:400}
-#orderPage .legacy-status-grid strong{color:#333;font-size:13px;font-weight:600}
+#orderPage .educator-detail-main{display:grid;align-content:start;gap:14px;min-width:0}
+#orderPage .legacy-status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:16px 20px 20px}
+#orderPage .educator-schedule-info dt{color:#647183;font-size:12px}
+#orderPage .educator-schedule-info dd{margin:5px 0 0;color:#232e3e;font-weight:600;overflow-wrap:anywhere}
+#orderPage .educator-schedule-completion{padding:0 20px 20px}
+#orderPage .educator-schedule-completion h3{margin:0 0 12px;font-size:14px}
+#orderPage .educator-completion-dates{display:flex;flex-wrap:wrap;column-gap:36px;row-gap:8px;margin:0 0 16px}
+#orderPage .educator-completion-dates div{display:flex;align-items:baseline;gap:12px}
+#orderPage .educator-completion-dates dd{margin:0}
+#orderPage .educator-schedule-completion table{width:100%;min-width:620px;border-collapse:collapse;margin-bottom:16px}
+#orderPage .educator-schedule-completion :is(th,td){padding:9px 10px;border:1px solid #e4eaf2;text-align:center;font-size:12px}
+#orderPage .educator-schedule-completion th{background:#f7f9fc}
+#orderPage .educator-completion-notes{display:grid;gap:12px;margin:0 0 12px}
 #orderPage #flowPackageClasses{display:none!important}
-#orderPage .flow-course-groups{display:grid;gap:18px;padding:0 20px}
+#orderPage .flow-course-groups{display:grid;gap:18px;padding:14px 20px 20px}
 #orderPage .flow-course-group{border:0;border-radius:0;background:#fff;min-width:0;overflow:hidden}
 #orderPage .flow-course-group-head{display:inline-flex;min-height:47px;max-width:100%;gap:8px;align-items:center;padding:0 14px;background:#eff6ff;border:1px solid #e4eaf2;border-radius:5px 5px 0 0;color:#333;font-size:13px;font-weight:500;overflow-wrap:anywhere}
 #orderPage .flow-course-group-head span:not(.educator-course-bag){border:0;background:none;padding:0;color:inherit;font-weight:500}
@@ -32,6 +43,19 @@
 #orderPage .flow-course-group th,#orderPage .flow-course-group td{height:49px;padding:8px 7px;border:1px solid #e9e9e9;text-align:center;white-space:nowrap;color:#404040;font-size:12px;font-weight:400;line-height:1.45}
 #orderPage .flow-course-group th{background:#fafafa}
 #orderPage .flow-course-group tbody tr:nth-child(even){background:#fafafa}
+.order-list-view-controls,.educator-suborder-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#orderPage .educator-suborder-link{border:0;padding:0;background:none;color:#2472d6;cursor:pointer;text-align:left;font:inherit}
+#orderPage .educator-suborder-link:hover{text-decoration:underline}
+#orderPage .educator-suborder-assign{min-height:29px;padding:0 10px;border:1px solid #bed5f6;border-radius:4px;background:#fff;color:#2472d6;cursor:pointer;font:inherit;font-size:12px}
+#orderPage .educator-suborder-assign:hover{background:#edf5ff}
+#orderPage .educator-suborder-status{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding:12px 14px;border:1px solid #e1e7ef;border-top:0;background:#f7faff;font-size:12px}
+#orderPage .educator-suborder-status>div{display:flex;align-items:baseline;gap:8px}
+#orderPage .educator-suborder-status dt{flex:none;color:#64758b}
+#orderPage .educator-suborder-status dd{margin:0;color:#233b57;overflow-wrap:anywhere;white-space:pre-wrap}
+#orderPage .educator-suborder-reason{flex-basis:100%}
+#orderPage:is(.combined-order-detail,.pending-package-detail) .legacy-fixed-actions :is(.reject-button,textarea,strong,#startScheduling,.legacy-manual){display:none}
+#orderPage.combined-order-detail .legacy-fixed-actions:not(:has(#packageDetailAssign:not([hidden]))){display:none}
+#orderPage :is(#packageDetailAssign,#educatorCombinedOrder,#educatorScheduleCompletion)[hidden]{display:none!important}
 #orderPage .flow-course-group th:nth-child(8),#orderPage .flow-course-group th:nth-child(9){min-width:116px}
 #orderPage .educator-detail-facts{padding:10px 20px 25px}
 #orderPage .educator-detail-section + .educator-detail-section{margin-top:14px}
@@ -52,16 +76,15 @@
 #orderPage .legacy-fixed-actions .reject-button{width:88px}
 #orderPage .legacy-fixed-actions .legacy-primary{width:100px}
 #orderPage .legacy-fixed-actions .legacy-manual{width:88px}
-@media(max-width:1100px){#orderPage .legacy-layout{grid-template-columns:185px minmax(0,1fr);gap:12px}#orderPage .legacy-page{padding-inline:12px}#orderPage .legacy-status-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#orderPage .educator-detail-fields{grid-template-columns:1fr}}
-@media(max-width:700px){#orderPage .legacy-layout{grid-template-columns:1fr}#orderPage .educator-detail-side{min-height:0}#orderPage .educator-detail-main{min-height:0}#orderPage .legacy-fixed-actions{padding-inline:10px}#orderPage .educator-detail-label{flex-basis:125px}#orderPage .educator-detail-long-label .educator-detail-label{flex-basis:165px}}
+@media(max-width:1100px){#orderPage .legacy-layout{grid-template-columns:185px minmax(0,1fr);gap:12px}#orderPage .legacy-page{padding-inline:12px}#orderPage .educator-detail-fields{grid-template-columns:1fr}}
+@media(max-width:700px){#orderPage .legacy-layout{grid-template-columns:1fr}#orderPage .legacy-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#orderPage .legacy-fixed-actions{padding-inline:10px}#orderPage .educator-detail-label{flex-basis:125px}#orderPage .educator-detail-long-label .educator-detail-label{flex-basis:165px}}
 
 /* 自组班排课单使用独立的班级信息、课程信息和学生列表布局。 */
 #orderPage.self-class-detail .legacy-layout{grid-template-columns:252px minmax(0,1fr);gap:18px;margin-top:20px}
-#orderPage.self-class-detail .educator-detail-side{min-height:calc(100vh - 205px);height:auto}
 #orderPage.self-class-detail .educator-detail-classes{display:grid;gap:15px;padding:16px 18px 28px}
 #orderPage.self-class-detail .self-class-detail-side-field small{display:block;margin-bottom:5px;color:#777;font-size:12px}
 #orderPage.self-class-detail .self-class-detail-side-field strong{display:block;color:#242424;font-size:13px;font-weight:600;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap}
-#orderPage.self-class-detail .educator-detail-student,#orderPage.self-class-detail .educator-detail-main>.legacy-card-title,#orderPage.self-class-detail .legacy-status-grid,#orderPage.self-class-detail .flow-course-groups,#orderPage.self-class-detail .educator-detail-facts{display:none!important}
+#orderPage.self-class-detail :is(.educator-detail-student,.educator-order-courses,.educator-detail-facts){display:none!important}
 #orderPage.self-class-detail .educator-detail-main{min-height:0;padding:0;background:transparent;overflow:visible}
 #orderPage.self-class-detail .self-class-detail-content{display:grid;gap:12px}
 #orderPage.self-class-detail .self-class-detail-card{min-width:0;background:#fff;border-radius:4px;box-shadow:0 2px 10px #233b5a12}

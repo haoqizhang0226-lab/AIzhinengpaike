@@ -5,4 +5,6 @@ body.consult-preview-mode .prototype-global-nav,body.consult-preview-mode .proto
 body.consult-preview-mode #modalBackdrop.flow-drawer-backdrop{position:fixed;inset:0;background:#f5f8fc}
 body.consult-preview-mode #modalBackdrop.flow-drawer-backdrop .wizard[data-step="3"]{width:100vw;max-width:none;height:100vh;height:100dvh;box-shadow:none;animation:none}
 body.consult-preview-mode .teacher-direct-toolbar{margin-top:0}
-body.consult-preview-mode .teacher-load-button{min-width:90px;white-space:nowrap;padding:3px 10px}
+html.consult-teacher-detail,html.consult-teacher-detail body.educator-workspace{background:transparent!important;overflow:hidden}
+.consult-teacher-detail body > :not(#teacherLoadBackdrop):not(#teacherPickerDialog){display:none!important}
+.consult-teacher-detail #teacherLoadBackdrop footer{gap:8px}

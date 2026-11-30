@@ -82,7 +82,6 @@
 }
 .wizard[data-step="3"] .teacher-requirement-toggle:hover { background: #f2f8ff; }
 .wizard[data-step="3"] .teacher-requirement-toggle:focus-visible { outline: 2px solid #80b5f5; outline-offset: 2px; }
-.wizard[data-step="3"] .teacher-requirement-summary[hidden] { display: none; }
 .wizard[data-step="3"] .course-analysis-title { gap: 7px; }
 .wizard[data-step="3"] .course-analysis-title > strong { margin: 0 8px 0 0; }
 .wizard[data-step="3"] .course-analysis-title > strong::before {
@@ -110,13 +109,13 @@
   background: #f0ebff;
   color: #7770b6;
 }
-.wizard[data-step="3"] .teacher-requirement-summary {
+.teacher-requirements-review .teacher-requirement-summary {
   gap: 6px;
   padding: 3px 19px 14px;
   border: 0;
   background: #fff;
 }
-.wizard[data-step="3"] .teacher-requirement-summary span {
+.teacher-requirements-review .teacher-requirement-summary span {
   padding: 3px 7px;
   border: 1px solid #e0ebf8;
   border-radius: 2px;
@@ -296,26 +295,20 @@
   background: linear-gradient(95deg,#7848fb,#168bfb);
   color: #fff;
 }
-/* Teacher-requirement editing view from the approved design. */
-.wizard[data-step="3"] .teacher-requirements-editing .selection-summary {
-  background: linear-gradient(90deg,#efe9ff,#e5f9ff);
-  color: #65758f;
-}
-.wizard[data-step="3"] .teacher-requirements-editing .teacher-requirement-summary {
-  padding-bottom: 12px;
-}
-.wizard[data-step="3"] .teacher-requirements-editing .teacher-requirement-editor {
+.flow-requirements-dialog:has(.teacher-requirements-review) { width: min(960px, 100%); }
+.teacher-requirements-review .teacher-requirement-editor {
   padding: 14px 19px 28px;
   border: 0;
   background: #fff;
 }
-.wizard[data-step="3"] .teacher-requirements-editing .teacher-requirement-fields {
+.teacher-requirements-review .teacher-requirement-editor:has(.teacher-style-menu:not([hidden])) { z-index: 3; }
+.teacher-requirements-review .teacher-requirement-fields {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
   column-gap: 26px;
   row-gap: 17px;
 }
-.wizard[data-step="3"] .teacher-requirements-editing .teacher-requirement-field {
+.teacher-requirements-review .teacher-requirement-field {
   display: grid;
   grid-template-columns: 72px minmax(0,1fr);
   align-items: center;
@@ -324,10 +317,10 @@
   font-size: 12px;
   font-weight: 600;
 }
-.wizard[data-step="3"] .teacher-requirements-editing .teacher-style-field { grid-column: auto; }
-.wizard[data-step="3"] .teacher-requirements-editing .teacher-requirement-field > span { white-space: nowrap; }
-.wizard[data-step="3"] .teacher-requirements-editing .teacher-requirement-field select,
-.wizard[data-step="3"] .teacher-requirements-editing .teacher-style-trigger {
+.teacher-requirements-review .teacher-style-field { grid-column: auto; }
+.teacher-requirements-review .teacher-requirement-field > span { white-space: nowrap; }
+.teacher-requirements-review .teacher-requirement-field select,
+.teacher-requirements-review .teacher-style-trigger {
   width: 100%;
   height: 33px;
   border: 1px solid #dce3eb;
@@ -337,14 +330,14 @@
   font-size: 12px;
   font-weight: 400;
 }
-.wizard[data-step="3"] .teacher-requirements-editing .teacher-style-trigger { overflow: hidden; }
+.teacher-requirements-review .teacher-style-trigger { overflow: hidden; }
 @media (max-width: 760px) {
   .wizard[data-step="3"] .candidate-grid { grid-template-columns: 1fr; }
   .wizard[data-step="3"] .strategy-timezone-pill { max-width: 100%; white-space: normal; }
-  .wizard[data-step="3"] .teacher-requirements-editing .teacher-requirement-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .teacher-requirements-review .teacher-requirement-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 520px) {
-  .wizard[data-step="3"] .teacher-requirements-editing .teacher-requirement-fields { grid-template-columns: 1fr; }
+  .teacher-requirements-review .teacher-requirement-fields { grid-template-columns: 1fr; }
 }
 
 /* Teacher status and course status are separate, with one shared explanation popover. */

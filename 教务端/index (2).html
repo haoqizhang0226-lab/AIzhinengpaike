@@ -3,40 +3,195 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>教师排课管理</title>
-  <link rel="stylesheet" href="workspace.css">
-  <link rel="stylesheet" href="approval-tier.css">
-  <link rel="stylesheet" href="grouped.css">
-  <link rel="stylesheet" href="embedded.css">
-  <script src="app.js" defer></script>
+  <title>智慧排课V3.2｜教务处理</title>
+  <link rel="stylesheet" href="styles.css?v=20261110g&amp;rev=0eecf78dcc3c">
+  <link rel="stylesheet" href="formal-schedule.css?v=20261110g&amp;rev=502d4d2153c3">
+  <link rel="stylesheet" href="legacy-pages.css?v=20261110g&amp;rev=c56956cb1a92">
+  <link rel="stylesheet" href="strategy-layer.css?v=20261110g&amp;rev=9f164e72dc08">
+  <link rel="stylesheet" href="formal-layout-v7.css?v=20261125-strategy-schedule&amp;rev=411560496e1d">
+  <link rel="stylesheet" href="end-mode-demo.css?v=20261110g&amp;rev=a11693595d6a">
+  <link rel="stylesheet" href="formal-lesson-card.css?v=20261110g&amp;rev=4170f2f2a422">
+  <link rel="stylesheet" href="drawer-flow.css?v=20261113a&amp;rev=a71dacf7b51b">
+  <link rel="stylesheet" href="readability.css?v=20261113a&amp;rev=45aa42d1fba9">
+  <link rel="stylesheet" href="teacher-schedule-drawer.css?v=20261110g&amp;rev=52dc229e41fd">
+  <link rel="stylesheet" href="teacher-approval-tip.css?v=20261110g&amp;rev=b1418e91a6f2">
+  <link rel="stylesheet" href="teacher-management.css?v=20261114a&amp;rev=7a32a921b33e">
+  <link rel="stylesheet" href="educator-consult.css?v=20261115c&amp;rev=a980f8921d23">
+  <link rel="stylesheet" href="supplement-reference.css?v=20261110g&amp;rev=ecdb76d486ad">
+  <link rel="stylesheet" href="../order-list-mode.css?v=20261124-homeroom-analysis&amp;rev=256336b88392">
+  <link rel="stylesheet" href="order-home-actions.css?v=20261110g&amp;rev=340368645302">
+  <link rel="stylesheet" href="strategy-reference.css?v=compact-strategy-controls&amp;rev=615b7729919f">
+  <link rel="stylesheet" href="teacher-selection-reference.css?v=20261127-teacher-requirements-dialog&amp;rev=7f574e60b9d1">
+  <link rel="stylesheet" href="formal-lesson-reference.css?v=20261110g&amp;rev=07f53889bc74">
+  <link rel="stylesheet" href="requirement-conversation.css?v=20261110g&amp;rev=0a1ac93f8456">
+  <link rel="stylesheet" href="flow-integration.css?v=20261110g&amp;rev=753dd944386a">
+  <link rel="stylesheet" href="../precheck.css?v=20261116a&amp;rev=4f39f6c3a602">
+  <link rel="stylesheet" href="../precheck-four-categories.css?v=20261115d&amp;rev=612a137cbe14">
+  <link rel="stylesheet" href="teacher-direct-v32.css?v=20261127-teacher-requirements-dialog&amp;rev=71d9a8a33283">
+  <link rel="stylesheet" href="../workspace-tabs.css?v=20261110g&amp;rev=d2a78036e386">
+  <link rel="stylesheet" href="../workspace-unified.css?v=20261110g&amp;rev=f334029a81c8">
+  <link rel="stylesheet" href="consult-preview.css?v=consult-preplan-teachers&amp;rev=018d91893e29">
+  <link rel="stylesheet" href="teacher-selection-layout-v32.css?v=20261127-consult-matching-review&amp;rev=aaab68213a8c">
+  <link rel="stylesheet" href="package-order.css?v=20261110g&amp;rev=1a35eae6f657">
+  <link rel="stylesheet" href="educator-consult-link.css?v=consult-transfer-detail&amp;rev=14722ff76684">
+  <link rel="stylesheet" href="formal-workbench-v33.css?v=20261117a&amp;rev=b8bf45c48190">
+  <link rel="stylesheet" href="smart-config.css?v=20261111a&amp;rev=15385d0e794c">
+  <link rel="stylesheet" href="order-list-v32.css?v=20261113b&amp;rev=e579dcb4692c">
+  <link rel="stylesheet" href="class-management.css?v=20261114b&amp;rev=4ec70f179422">
+  <link rel="stylesheet" href="educator-order-detail.css?v=schedule-details&amp;rev=d02389483823">
+  <link rel="stylesheet" href="schedule-log-drawer.css?v=20261114a&amp;rev=d999a3f96c87">
+  <link rel="stylesheet" href="../prototype-notes.css?v=20261116-full-tabs&amp;rev=e00d38cb1347">
+  <link rel="stylesheet" href="../analysis-motion.css?v=20261126&amp;rev=907768c50ded">
+  <link rel="stylesheet" href="../scheduling-drawers.css?v=order-requirements-status&amp;rev=eefac0bc917e">
+  <link rel="stylesheet" href="teacher-picker.css?v=order-approval-results&amp;rev=d9db596a273a">
+  <link rel="stylesheet" href="../teacher-availability-calendar.css?v=1&amp;rev=6a4aa8dc59ce">
 </head>
-<body>
-  <main class="page-shell">
-    <div class="breadcrumb">教师管理 <span>／</span> 教师排课管理</div>
-    <div class="page-heading"><h1>教师排课管理</h1><button type="button" class="button button-primary" id="addTeacherRule">＋ 新增教师排课规则</button></div>
-    <div id="groupList" class="group-list" aria-label="老师规则列表"></div>
-  </main>
-
-  <div class="drawer-backdrop" id="drawerBackdrop" hidden>
-    <aside class="rule-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-      <header class="drawer-header"><div><h2 id="drawerTitle">编辑基本信息</h2></div><button type="button" class="icon-button" id="closeDrawer" aria-label="关闭">×</button></header>
-      <div class="drawer-body">
-        <div id="groupFields">
-          <label class="group-name-field" for="editGroupName"><span>规则名称</span><input id="editGroupName" type="text" maxlength="40"></label>
-          <section class="drawer-section"><div class="section-heading"><div><h3>适用课程项</h3></div></div><div class="course-picker" id="courseChoices"></div></section>
+<body class="educator-workspace">
+  <div class="legacy-app">
+    <aside class="legacy-sidebar">
+      <div class="legacy-brand"><div class="legacy-mark">A</div><div><strong>VISION ACADEMY</strong><span>惟寻国际教育</span></div></div>
+      <nav class="legacy-nav" aria-label="主菜单">
+        <button type="button" class="active" id="scheduleMenu">▣ 我的排课单 <span class="educator-menu-badge" id="schedulePendingCount" aria-label="待处理排课单数量" hidden></span></button>
+        <button type="button" id="consultMenu">▤ 售前咨单 <span class="educator-menu-badge" id="consultPendingCount" aria-label="待处理售前咨单数量" hidden></span></button>
+        <button type="button" id="classMenu">▣ 班级管理</button>
+        <div id="roomMenu">⌂ 教室资源</div>
+        <button type="button" id="teacherMenu">♙ 教师管理</button>
+        <button type="button" class="legacy-parent-menu" id="smartConfigMenu" aria-expanded="false">⚙ 智能排课配置 <span aria-hidden="true">⌄</span></button>
+        <div class="legacy-submenu" id="smartConfigSubmenu" hidden>
+          <button type="button" id="teacherScheduleMenu">教师推荐规则管理</button>
+          <button type="button" id="teacherWhitelistMenu">教师推荐白名单</button>
         </div>
-        <div id="entryFields" hidden>
-          <div class="entry-parent" id="entryParent"></div>
-          <section class="drawer-section"><div class="section-heading"><div><h3 id="entryConditionTitle">授课校区</h3></div></div><div class="option-grid" id="entryConditionChoices"></div></section>
-          <section class="drawer-section"><div class="section-heading"><div><h3>教师组织优先级</h3></div></div><div class="priority-list" id="entryPriorityList"></div><button type="button" class="add-priority" id="addTier">＋ 添加教师架构</button></section>
-        </div>
-        <div class="drawer-validation" id="drawerValidation" hidden></div>
-      </div>
-      <footer class="drawer-footer"><div><button type="button" class="button button-quiet" id="cancelDrawer">取消</button><button type="button" class="button button-danger" id="deleteGroup">删除</button><button type="button" class="button button-primary" id="saveGroup">保存规则</button></div></footer>
+        <div id="lessonMenu">▧ 课次明细</div>
+      </nav>
     </aside>
+    <main class="legacy-main">
+      <header class="legacy-topbar"><nav class="workspace-tabs" aria-label="工作台切换"><a class="workspace-tab" id="salesWorkspaceTab" href="../index.html">销售工作台</a><a class="workspace-tab active" href="index.html" aria-current="page">教务工作台</a><a class="workspace-tab" href="../homeroom-workspace.html">班主任工作台</a><a class="workspace-tab" href="../teaching-workspace.html">教学工作台</a><a class="workspace-tab" href="../dingtalk-workspace.html">钉钉工作台</a><a class="workspace-tab" href="../wecom-sidebar.html">企微侧边栏</a><a class="workspace-tab" href="../business-flow.html">业务流程</a><a class="workspace-tab" href="../scheduling-algorithm.html">排课算法</a></nav><div><span>通知 0</span><span class="legacy-avatar">李</span><span id="educatorCurrentUserName">李春玲</span><button>退出</button></div></header>
+      <section id="orderListPage" class="order-list-page" aria-label="我的排课单">
+        <div class="order-list-crumb">我的排课单</div>
+        <form id="orderListFilters" class="order-list-filters">
+          <label>排课单名称<input name="name" type="search" placeholder="名称"></label>
+          <label>排课单类型<select name="type"><option value="">选择类型</option><option>1V1排课单</option><option>班课排课单</option></select></label>
+          <label>排课单属性<select name="attribute"><option value="">选择属性</option><option>新增排课单</option><option>变更排课单</option></select></label>
+          <label>排课单状态<select name="status"><option value="">选择状态</option><option>待分配</option><option>处理中</option><option>待审批</option><option>已完成</option></select></label>
+          <label>发起人<input name="initiator" type="search" placeholder="发起人"></label>
+          <label>处理人<input name="handler" type="search" placeholder="处理人"></label>
+          <label>发起时间<span class="order-list-date-range"><input name="createdFrom" type="date" aria-label="发起开始时间"> 至 <input name="createdTo" type="date" aria-label="发起结束时间"></span></label>
+          <label>开课时间<span class="order-list-date-range"><input name="startFrom" type="date" aria-label="开课开始时间"> 至 <input name="startTo" type="date" aria-label="开课结束时间"></span></label>
+          <label>排课方式<select name="method"><option value="">选择排课方式</option><option>人工</option><option>智能</option></select></label>
+          <div class="order-list-filter-actions"><button type="reset">重置</button><button type="submit">查询</button></div>
+        </form>
+        <div class="order-list-card">
+          <div class="order-list-toolbar"><div class="order-list-view-controls"><div id="educatorOrderMode" class="order-list-mode" role="group" aria-label="排课单视图"><button type="button" data-mode="combined" aria-pressed="false">组合排课单</button><button type="button" data-mode="individual" aria-pressed="true">排课单</button></div><div class="order-list-tabs" role="tablist" aria-label="排课单范围"><button type="button" class="active" data-order-tab="全部">全部</button><button type="button" data-order-tab="待分配">待分配</button><button type="button" data-order-tab="已分配">已分配</button><button type="button" data-order-tab="我的">我的</button></div></div><button type="button" id="orderListAssign" class="order-list-assign">分配</button></div>
+          <div class="order-list-table-wrap"><table class="order-list-table"><thead><tr><th><input type="checkbox" id="orderListSelectAll" aria-label="全选排课单"></th><th>排课单名称</th><th>排课单类型</th><th>排课单属性</th><th>排课方式</th><th>排课单状态</th><th>首排总课时</th><th>发起时间</th><th>完成时间</th><th>发起人</th><th>处理人</th><th>班课班主任</th><th>操作</th></tr></thead><tbody id="orderListRows"></tbody></table></div>
+          <div class="order-list-pagination"><div id="orderListPages"></div><label><select id="orderListPageSize"><option value="10">10条/页</option><option value="20">20条/页</option><option value="50">50条/页</option></select></label><span id="orderListTotal"></span><label>前往 <input id="orderListJump" type="number" min="1" value="1"> 页</label></div>
+        </div>
+      </section>
+      <section id="classManagementPage" class="class-management-page" aria-label="班级管理" hidden>
+        <div class="class-management-crumb">班级管理</div>
+        <div class="class-management-card">
+          <form id="classManagementFilters" class="class-management-filters">
+            <label>班级名称<input name="name" type="search" placeholder="班级名称"></label>
+            <label>班级编号<input name="number" type="search" placeholder="班级编号"></label>
+            <label>班级状态<select name="status"><option value="">选择班级状态</option><option>待排课</option><option>新班</option><option>已关闭</option></select></label>
+            <label>班型<select name="classType"><option value="">选择班型</option><option>1v1</option><option>1v1试听</option><option>1v3</option><option>自组班</option></select></label>
+            <label>班主任状态<select name="homeroomStatus"><option value="">请选择</option><option>待分配</option><option>已分配</option></select></label>
+            <div class="class-management-filter-actions"><button type="reset">重置</button><button type="submit">查询</button></div>
+          </form>
+          <div class="class-management-toolbar"><button type="button" id="classConflictCheck">全域冲突检测</button><button type="button" id="classBulkHomeroom">修改班课班主任</button></div>
+          <div class="class-management-table-scroll"><table class="class-management-table"><thead><tr><th><input id="classSelectAll" type="checkbox" aria-label="全选班级"></th><th>班级编号</th><th>班级名称</th><th>状态</th><th>开课日期</th><th>班型</th><th>当前班级人数</th><th>班级学员</th><th>课程体系</th><th>课程项</th><th>班主任状态</th><th>班课班主任</th><th>班级备注</th><th>操作</th><th><button type="button" id="classColumnSettings" aria-label="列设置">☷</button></th></tr></thead><tbody id="classManagementRows"></tbody></table></div>
+          <div class="class-management-pagination"><div id="classManagementPages"></div><label><select id="classManagementPageSize"><option value="10">10条/页</option><option value="20">20条/页</option></select></label><span id="classManagementTotal"></span><label>前往 <input id="classManagementJump" type="number" min="1" value="1"> 页</label></div>
+        </div>
+      </section>
+      <section id="orderPage" class="legacy-detail" hidden>
+        <div class="legacy-page"><div class="legacy-crumb educator-detail-crumb"><button id="orderDetailBack" type="button">‹ 返回</button><i aria-hidden="true"></i><strong id="educatorDetailType">1V1排课单</strong></div>
+          <div class="legacy-layout">
+            <div class="legacy-left-column">
+            <section class="legacy-card educator-detail-side"><div class="legacy-card-title">班级信息</div><div id="educatorCombinedOrder" class="educator-combined-order" hidden><small>组合排课单名称</small><strong></strong></div><div id="educatorDetailClasses" class="educator-detail-classes"></div><div id="educatorDetailStudent" class="educator-detail-student"></div></section>
+            <section class="legacy-card educator-consult-card"><div class="legacy-card-title">售前咨单</div><div id="educatorConsultCardBody" class="educator-consult-card-body">暂无关联售前咨单</div><div class="educator-consult-card-actions"><button id="educatorConsultAssociate" type="button">关联售前咨单</button></div></section>
+            </div>
+            <div class="educator-detail-main">
+              <section class="legacy-card educator-schedule-info">
+                <h2 class="legacy-card-title">排课信息</h2>
+                <dl id="educatorScheduleStatus" class="legacy-status-grid"></dl>
+                <div id="educatorScheduleCompletion" class="educator-schedule-completion" hidden></div>
+              </section>
+              <section class="legacy-card educator-order-courses">
+                <h2 class="legacy-card-title">排课单信息</h2>
+                <div id="flowPackageClasses" class="flow-package-classes" hidden></div><div id="flowCourseGroups" class="flow-course-groups"></div>
+              </section>
+              <section id="educatorDetailFacts" class="legacy-card educator-detail-facts"></section><div id="orderRequirementText" hidden></div>
+              <div id="selfClassDetailContent" class="self-class-detail-content" hidden></div>
+              <div class="flow-supplements" id="flowSupplements" hidden></div>
+            </div>
+          </div>
+        </div>
+        <div class="legacy-fixed-actions"><div><strong>驳回排课单</strong><textarea placeholder="请输入驳回原因"></textarea><button class="reject-button" type="button">驳 回</button></div><div><button class="legacy-primary" id="startScheduling" type="button"><span class="smart-sparkle" aria-hidden="true">✦</span>智能排课</button><button class="legacy-manual" type="button">人工排课</button><button class="legacy-primary self-class-assign" id="selfClassAssign" type="button" hidden>分配</button><button class="legacy-primary" id="packageDetailAssign" type="button" hidden>分配</button></div></div>
+      </section>
+      <section id="resultPage" class="formal-schedule-page" hidden></section>
+      <section id="teacherManagementPage" class="teacher-management-page" hidden aria-label="教师推荐规则管理"><iframe id="teacherManagementFrame" title="教师推荐规则管理" src="teacher-priority-management.html?embedded=1&v=20261127-full-screen" loading="lazy"></iframe></section>
+      <section id="teacherWhitelistPage" class="smart-config-page" hidden aria-label="教师推荐白名单">
+        <div class="smart-config-crumb">智能排课配置 <span>／</span> 教师推荐白名单</div>
+        <div class="smart-config-heading">
+          <div><h1>教师推荐白名单</h1><p>白名单内的教师在智能排课推荐时优先参与匹配；停用后不再参与推荐。</p></div>
+          <button type="button" class="smart-config-primary" id="whitelistAdd">＋ 添加白名单教师</button>
+        </div>
+        <section class="smart-config-card">
+          <div class="smart-config-filters">
+            <label>教师姓名/工号<input type="search" placeholder="输入姓名或工号搜索"></label>
+            <label>授课科目<select><option>全部科目</option><option>商务</option><option>会计</option><option>数学</option><option>物理</option></select></label>
+            <label>状态<select><option>全部状态</option><option>启用</option><option>停用</option></select></label>
+            <button type="button">查询</button><button type="button">重置</button>
+          </div>
+          <div class="smart-config-table-wrap"><table class="smart-config-table">
+            <thead><tr><th>教师姓名</th><th>工号</th><th>授课科目</th><th>适用课程项</th><th>推荐优先级</th><th>状态</th><th>添加时间</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td>荷超</td><td>VA000144</td><td>商务、会计</td><td>ALEVEL-商务、ALEVEL-会计</td><td><span class="smart-config-priority high">高</span></td><td><span class="smart-config-status on">启用</span></td><td>2026-09-12 10:24</td><td><button type="button" class="smart-config-link">编辑</button><button type="button" class="smart-config-link">停用</button></td></tr>
+              <tr><td>王紫</td><td>VA001968</td><td>数学、高数</td><td>ALEVEL-数学、ALEVEL-高数</td><td><span class="smart-config-priority high">高</span></td><td><span class="smart-config-status on">启用</span></td><td>2026-09-18 14:06</td><td><button type="button" class="smart-config-link">编辑</button><button type="button" class="smart-config-link">停用</button></td></tr>
+              <tr><td>夏红微</td><td>VA002413</td><td>会计</td><td>ALEVEL-会计</td><td><span class="smart-config-priority medium">中</span></td><td><span class="smart-config-status on">启用</span></td><td>2026-10-08 09:31</td><td><button type="button" class="smart-config-link">编辑</button><button type="button" class="smart-config-link">停用</button></td></tr>
+              <tr><td>姜雪竹</td><td>VA002901</td><td>物理</td><td>GCSE-物理</td><td><span class="smart-config-priority medium">中</span></td><td><span class="smart-config-status off">停用</span></td><td>2026-10-21 16:52</td><td><button type="button" class="smart-config-link">编辑</button><button type="button" class="smart-config-link">启用</button></td></tr>
+              <tr><td>郑扬扬</td><td>VA000755</td><td>商务、写作</td><td>ALEVEL-商务、托福-写作</td><td><span class="smart-config-priority low">低</span></td><td><span class="smart-config-status on">启用</span></td><td>2026-11-02 11:15</td><td><button type="button" class="smart-config-link">编辑</button><button type="button" class="smart-config-link">停用</button></td></tr>
+            </tbody>
+          </table></div>
+          <div class="smart-config-pager"><span>共 5 条记录</span><span class="smart-config-page-num">‹ 1 ›</span></div>
+        </section>
+      </section>
+      <section id="educatorConsultPage" class="educator-consult-page" hidden aria-label="售前咨单"><iframe id="educatorConsultFrame" title="售前咨单" src="../index.html?embed-consult=1&v=approval-detail-sources#smart-consult"></iframe></section>
+    </main>
   </div>
+  <div class="educator-consult-link-backdrop" id="educatorConsultLinkBackdrop" hidden></div>
+  <section class="educator-consult-link-modal" id="educatorConsultLinkModal" role="dialog" aria-modal="true" aria-labelledby="educatorConsultLinkTitle" hidden><header><h2 id="educatorConsultLinkTitle">关联售前咨单</h2><button id="educatorConsultLinkClose" type="button" aria-label="关闭">×</button></header><div class="educator-consult-link-body"><label>方案名称<input id="educatorConsultLinkSearch" type="search" placeholder="搜索售前咨单方案"></label><div id="educatorConsultLinkChoices" class="educator-consult-link-choices"></div><p id="educatorConsultLinkError" class="educator-consult-link-error" hidden></p></div><footer><button id="educatorConsultLinkCancel" type="button">取消</button><button id="educatorConsultLinkConfirm" type="button" class="primary">确认关联</button></footer></section>
+  <div class="educator-consult-view-backdrop" id="educatorConsultViewBackdrop" hidden></div>
+  <section class="educator-consult-view-modal" id="educatorConsultViewModal" role="dialog" aria-modal="true" aria-labelledby="educatorConsultViewTitle" hidden><header><h2 id="educatorConsultViewTitle">售前咨单</h2><button type="button" id="educatorConsultViewClose" aria-label="关闭售前咨单弹窗">×</button></header><div class="educator-consult-view-body" id="educatorConsultViewBody"></div><footer><button type="button" id="educatorConsultViewDone">关闭</button></footer></section>
 
-  <div class="modal-backdrop" id="modalBackdrop" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><header><h2 id="modalTitle"></h2><button type="button" class="icon-button" id="closeModal" aria-label="关闭">×</button></header><div class="modal-body" id="modalBody"></div><footer id="modalActions"></footer></div></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="wizard" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
+      <header class="wizard-header"><div class="wizard-title"><span class="wizard-icon">✦</span><strong id="wizardTitle">补充排课要求</strong></div><div class="wizard-header-actions"><button type="button" id="viewTeacherStrategy" class="btn teacher-strategy-review-button" aria-haspopup="dialog" hidden>查看排课策略</button><button type="button" id="viewFlowRequirements" class="flow-view-requirements" aria-haspopup="dialog" hidden>查看排课要求</button><button type="button" id="viewTeacherRequirements" class="btn" aria-haspopup="dialog" hidden>查看老师要求</button><button type="button" id="viewOrderApprovalResults" class="btn" aria-haspopup="dialog" hidden>查看审批结果</button></div><button class="icon-button" id="closeWizard" aria-label="关闭">×</button></header>
+      <div class="wizard-body" id="wizardBody"></div>
+      <footer class="wizard-footer" id="wizardFooter"></footer>
+    </section>
+    <div class="flow-requirements-overlay" id="flowRequirementsOverlay" hidden><section class="flow-requirements-dialog" role="dialog" aria-modal="true" aria-labelledby="flowRequirementsTitle"><header><strong id="flowRequirementsTitle">完整排课要求</strong><button type="button" id="closeFlowRequirements" aria-label="关闭排课要求">×</button></header><div class="flow-requirements-content" id="flowRequirementsContent"></div><footer class="teacher-direct-strategy-footer"><button type="button" class="btn btn-primary" data-edit-strategy-from-teachers>编辑排课策略</button></footer></section></div>
+  </div>
+  <div class="teacher-load-backdrop" id="teacherLoadBackdrop" hidden></div>
+  <dialog id="teacherPickerDialog" aria-labelledby="pickerDialogTitle"></dialog>
+  <div id="teacherPickerTip" popover="manual"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="teacher-schedule-export.js?v=20261110g&amp;rev=8697521f0d26"></script>
+  <script src="teacher-priority-recommendation.js?v=20261110g&amp;rev=2fdb9990786f"></script>
+  <script src="teacher-management.js?v=order-detail-consult&amp;rev=94b72d5346ed"></script>
+  <script src="../flow-demo-order.js?v=20261126-analysis-states&amp;rev=289fd8bda597"></script>
+  <script src="../student-slot-locks.js?rev=a7511d0c6595"></script>
+  <script src="../analysis-motion.js?v=20261126&amp;rev=bf6e8f6d298c"></script>
+  <script src="../order-analysis-summary.js?v=order-requirements-status&amp;rev=0eadb613d836"></script>
+  <script src="../teacher-level-picker.js?v=2&amp;rev=dfa0c7389431"></script>
+  <script src="../consult-preplan-pdf.js?v=teacher-availability-export&amp;rev=7c125b642bb0"></script>
+  <script src="../teacher-availability-calendar.js?v=1&amp;rev=8a1490603fec"></script>
+  <script src="../scheduling-approvals.js?v=1&amp;rev=4b0a54a421a8"></script>
+  <script src="../package-order-assignment.js?v=schedule-details&amp;rev=bf7ded106455"></script>
+  <script src="app.js?v=schedule-details&amp;rev=e02eb861cbf3"></script>
+  <script src="order-list-v32.js?v=schedule-details&amp;rev=558dd3eabffd"></script>
+  <script src="../class-remarks.js?v=20261114b&amp;rev=fc9a0ce2b08d"></script>
+  <script src="class-management.js?v=20261114b&amp;rev=6556d7e8392c"></script>
+  <script src="schedule-log-drawer.js?v=20261114b&amp;rev=f6afe89a66b8"></script>
+  <script src="../prototype-nav.js?v=20261114c&amp;rev=20f200876428"></script>
 </body>
 </html>

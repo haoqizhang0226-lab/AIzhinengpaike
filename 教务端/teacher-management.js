@@ -31,7 +31,14 @@
     if (currentOrder()?.id) consultFrame.contentWindow?.postMessage({kind:'SYNC_EDUCATOR_ORDER',order:currentOrder()},'*');
     consultFrame.contentWindow?.postMessage({kind:'REQUEST_CONSULT_CATALOG'},'*');
   };
-  const linkedConsults = () => consultCatalog.filter(item => (item.linkedOrderIds || []).some(id => Number(id) === Number(currentOrder()?.id)) || currentOrder()?.consultId === item.id);
+  const linkedConsults = () => {
+    const order = currentOrder();
+    if (!order) return [];
+    const orderId = String(order.id);
+    const parentId = window.packageOrderAssignment.isChild(order) ? orderId.split(':package:')[0] : orderId;
+    return consultCatalog.filter(item => (item.linkedOrderIds || []).some(id => [orderId,parentId].includes(String(id)))
+      || (order.consultId || order.submission?.consultId) === item.id);
+  };
   const renderConsultCard = () => {
     const body = document.getElementById('educatorConsultCardBody');
     const linked = linkedConsults();
@@ -40,7 +47,7 @@
   const renderConsultChoices = () => {
     const search = document.getElementById('educatorConsultLinkSearch').value.trim().toLowerCase();
     const linkedIds = linkedConsults().map(item => item.id);
-    const items = consultCatalog.filter(item => item.status === '已完成' && !linkedIds.includes(item.id) && (!search || item.name.toLowerCase().includes(search) || item.customer.toLowerCase().includes(search)));
+    const items = consultCatalog.filter(item => ['已完结','教务已完结'].includes(item.status) && !linkedIds.includes(item.id) && (!search || item.name.toLowerCase().includes(search) || item.customer.toLowerCase().includes(search)));
     if (!items.some(item => item.id === selectedConsultId)) selectedConsultId = null;
     document.getElementById('educatorConsultLinkChoices').innerHTML = items.length ? items.map(item => '<label><input type="radio" name="educatorConsultChoice" value="' + escapeHtml(item.id) + '"' + (item.id === selectedConsultId ? ' checked' : '') + '><span>' + escapeHtml(item.name) + '</span><small>' + escapeHtml(item.customer) + '</small></label>').join('') : '<p>暂无可关联的已完成方案</p>';
   };
@@ -94,7 +101,9 @@
     if (!item) return;
     document.getElementById('educatorConsultViewTitle').textContent = '售前咨单';
     const fields = [['客户姓名',item.customerDisplay],['发起人',item.initiatorDisplay],['发起时间',item.created],['处理人',item.handlerDisplay],['处理时间',item.processedAt]];
-    document.getElementById('educatorConsultViewBody').innerHTML = '<div class="educator-consult-view-fields">' + fields.map(([label,value]) => '<div><small>' + escapeHtml(label) + '</small><strong>' + escapeHtml(value||'--') + '</strong></div>').join('') + '</div><section class="educator-consult-view-section"><h3>预排课表</h3><div class="educator-consult-view-table-wrap"><table class="educator-consult-view-table"><thead><tr><th>上课时间</th><th>星期</th><th>课程</th><th>授课老师</th><th>授课模式</th><th>课节时长</th></tr></thead><tbody>' + consultLessonRows(item) + '</tbody></table></div></section>';
+    const renderField = ([label,value],full=false) => '<div' + (full?' class="full"':'') + '><small>' + escapeHtml(label) + '</small><strong>' + escapeHtml(value||'--') + '</strong></div>';
+    document.getElementById('educatorConsultViewBody').innerHTML = '<div class="educator-consult-view-fields">' + fields.map(field=>renderField(field)).join('') +
+      (item.transferFields||[]).map(field=>renderField(field,true)).join('') + '</div><section class="educator-consult-view-section"><h3>预排课表</h3><div class="educator-consult-view-table-wrap"><table class="educator-consult-view-table"><thead><tr><th>上课时间</th><th>星期</th><th>课程</th><th>授课老师</th><th>授课模式</th><th>课节时长</th></tr></thead><tbody>' + consultLessonRows(item) + '</tbody></table></div></section>';
     document.getElementById('educatorConsultViewBackdrop').hidden = false;
     document.getElementById('educatorConsultViewModal').hidden = false;
   };
@@ -195,7 +204,7 @@
   document.getElementById('educatorConsultCardBody').addEventListener('click',event => {
     const button = event.target.closest('[data-consult-view]');
     if (!button) return;
-    consultFrame.contentWindow?.postMessage({kind:'REQUEST_CONSULT_DETAIL',consultId:button.dataset.consultView},'*');
+    requestConsultDetail(button.dataset.consultView);
   });
   document.getElementById('educatorConsultViewBody').addEventListener('click',event => {
     const button = event.target.closest('[data-linked-consult-id]');
@@ -215,6 +224,11 @@
     consultFrame.contentWindow?.postMessage({kind:'LINK_CONSULT_TO_ORDER',consultId:selectedConsultId,order:currentOrder()},'*');
   });
   frame.addEventListener('load', () => frame.contentWindow?.postMessage({ kind: 'REQUEST_TEACHER_PRIORITY_CONFIG' }, '*'));
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin || event.data?.kind !== 'SCHEDULING_DRAWER') return;
+    const page = event.source === consultFrame.contentWindow ? consult : event.source === frame.contentWindow ? management : null;
+    if (page) page.classList.toggle('educator-drawer-frame', event.data.open === true);
+  });
   window.addEventListener('message', event => {
     if (event.source !== frame.contentWindow || event.data?.kind !== 'TEACHER_PRIORITY_CONFIG') return;
     if (!Array.isArray(event.data.rules) || !event.data.published || typeof event.data.published !== 'object') return;
